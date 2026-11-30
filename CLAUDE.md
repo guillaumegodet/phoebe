@@ -127,6 +127,12 @@ Guillaume a ouvert la porte à l'aluminium là où le bois ne convient pas. Les 
 - **Masse** : 2,6 kg pour les deux tôles, soit environ 1,3 kg de plus que les quatre joues.
 - **Non traité** : flambement du bord comprimé des tôles, corrosion et isolation entre aluminium et vis inox, découpe (laser ou jet d'eau, la pièce fait 0,96 m de large). Le couple porteur arrière avait le même défaut : voir « Ferrure porteuse arrière ».
 
+## Goupilles commandées depuis le siège (modélisées le 18 novembre 2026)
+
+Les goupilles des positions chargées (foils avant déployés, bras arrière, console de direction avant, mât arrière) sont poussées par un ressort dans un piston : pointe chanfreinée, elles s'enclenchent seules quand la pièce arrive en place, et se libèrent par un câble sous gaine depuis une tirette sur le longeron des leviers (x = −420, −385, −350). Un témoin orange sur le piston montre qu'elles sont en place. Sous charge, la goupille travaille en cisaillement : on ne peut pas la libérer par erreur. Les positions non chargées (foils relevés, mât arrière relevé ou à mi-course) sont tenues par les bouts : la tête de safran n'a plus qu'un trou, en bas. La console avant se relève par un bout jusqu'à un taquet sur le plat-bord tribord (x = 30). Pistons estimés à 0,12 kg pièce, à trouver dans le commerce. Tout suit `tir_x` et `taquet_console_x`. Publié sur le site (animations) le 30 novembre 2026.
+
+- **Non traité** : étanchéité des gaines du sabot, piston réel, effort de la tirette.
+
 ## Devis de masses (17 novembre 2026)
 
 `python3 cad/devis_masses.py` pèse les pièces dessinées par leur volume, donne une masse estimée aux pièces du commerce et ajoute ce qui n'est pas modélisé (toile, visserie, capote, variateurs, batterie de 12 kg). Résultat dans `cad/out/devis-masses.json`. Tout est à l'estime, aucune pièce n'a été pesée ; le pilote est pris à 80 kg, découpé en quatre segments.
@@ -185,7 +191,7 @@ Idée venue des dériveurs à foils BirdyFish et Ioda (Saint-Herblain). Une vari
 
 ## Points durs connus
 
-1. **Couple porteur des foils avant** : le contreplaqué seul ne passait pas le moment des foils au-dessus de la poutre. Une ferrure porteuse en aluminium le reprend (180 MPa à trois fois la charge, marge de 1,3 : à épaissir à 8 mm, voir « Ferrure porteuse »). À valider par essai statique, flambement compris. La goupille du sabot est hors de la coque : à rendre manœuvrable depuis le siège.
+1. **Couple porteur des foils avant** : le contreplaqué seul ne passait pas le moment des foils au-dessus de la poutre. Une ferrure porteuse en aluminium le reprend (180 MPa à trois fois la charge, marge de 1,3 : à épaissir à 8 mm, voir « Ferrure porteuse »). À valider par essai statique, flambement compris. La goupille du sabot se libère depuis le siège par une tirette (voir « Goupilles commandées depuis le siège »).
 2. **Couple porteur arrière et verrou des bras** : le contreplaqué seul ne passait pas le poids d'une roue à l'autre ; une ferrure en aluminium le reprend. La goupille de bras reçoit 3,9 kN à trois fois la charge, renvoyés au plat-bord par une éclisse. L'arbre demande un acier à haute limite élastique. Voir « Ferrure porteuse arrière ».
 3. **Régulation d'altitude des foils** : non conçue (palpeurs, foils en V ou volets).
 4. **Largeur de 1,00 m**, imposée par les moyeux arrière standard. La réduire demande des roues en porte-à-faux.
@@ -216,7 +222,7 @@ Idée venue des dériveurs à foils BirdyFish et Ioda (Saint-Herblain). Une vari
 - Dernier tronçon des gaines de frein arrière : la boucle qui suit le relevage du bras, jusqu'au levier du tambour.
 - Capteur de pédalage au pédalier pour l'assistance sur route (cadence, ou boîtier à capteur de couple du commerce). Tension de la chaîne de la machine d'arbre (trous oblongs dans sa platine, non dessinés).
 - Version siège enfant dans le modèle CAO : les roues sont déjà reculées, chiffrer la charge de la roue avant avec l'enfant.
-- Sabots de foil : verrou manœuvrable depuis le siège, étanchéité des tirants, tenon sur le mât.
+- Sabots de foil : choisir le piston de goupille, étanchéité des tirants et de la gaine, tenon sur le mât.
 - Relevage des foils : peser ou estimer les foils réels, dimensionner sandows et palan, dessiner le départ de la descente et un rappel pour le foil arrière.
 - Capote solaire, housses, éclairage : présents dans la maquette, absents de la CAO.
 - Propriété intellectuelle : consulter un conseil (voir « Propriété intellectuelle »).
