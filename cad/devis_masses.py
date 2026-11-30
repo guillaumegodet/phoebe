@@ -26,6 +26,7 @@ COMMERCE = [
     ("mat_foil_arriere_encombrement", 1.6), ("aile_foil_arriere_encombrement", 0.8),
     ("palier_corps", 0.6), ("palier_semelle", 0.2), ("fourreau_pivot_bras", 0.35),
     ("douille_direction", 0.2), ("pivot_fourche", 0.35), ("te_fourche", 0.25), ("fourreau_fourche", 0.3),
+    ("piston_", 0.12),                 # pistons de goupille à ressort, à commande par câble (pièce du commerce à trouver)
 ]
 FACTEUR = [("chaine_", 0.52)]          # les chaînes sont dessinées comme des barres pleines
 # (désignation, masse kg, x mm, z mm) : à l'estime, positions supposées

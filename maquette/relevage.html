@@ -25,6 +25,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--toile);color:var(--encre);font:16px/1.5 Barlow,system-ui,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+.retour{display:inline-block;margin-bottom:14px;color:var(--erdre);font-weight:600;text-decoration:none}
+.retour:hover,.retour:focus-visible{text-decoration:underline}
 h1{font:800 clamp(1.7rem,4vw,2.4rem)/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 4px}
 h2{font:800 1.45rem/1.2 "Bricolage Grotesque",sans-serif;margin:34px 0 4px}
 h3{font:600 1.05rem/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 6px}
@@ -54,6 +56,7 @@ ol.etapes li.actif::before{background:var(--housse)}
 </head>
 <body>
 <main>
+  <a class="retour" href="../#maquette">← Retour au site Phoebe</a>
   <h1>Relever les foils</h1>
   <p class="sous">Trois foils, trois bouts, tout depuis le siège. Schémas animés d'après les cotes de la CAO, sur l'eau, coque à plat, à 170 kg.</p>
 
@@ -88,11 +91,11 @@ ol.etapes li.actif::before{background:var(--housse)}
     <div class="carte">
       <h3>La manœuvre</h3>
       <ol class="etapes" id="avEtapes">
-        <li><b>Retirer la goupille du sabot.</b> En vol, le sabot retient le mât 152 mm sous la charnière : c'est lui qui empêche la portance de replier le foil. Sa goupille de 10 mm traverse le tenon du mât.</li>
+        <li><b>Libérer la goupille du sabot depuis le siège.</b> Elle est poussée par un ressort dans un piston fixé au sabot ; une tirette sur le longeron des leviers la tire par un câble sous gaine. En vol, le sabot retient le mât 152 mm sous la charnière : c'est lui qui empêche la portance de replier le foil. Sous charge, la goupille travaille en cisaillement : on ne peut pas la libérer par erreur.</li>
         <li><b>Tirer le bout.</b> Il s'enroule sur un secteur à gorge de 70 mm de rayon, solidaire du foil : le bras de levier reste le même sur tout le demi-tour. Il passe par deux filoirs sur la ferrure puis file vers le taquet, sur le plat-bord.</li>
         <li><b>Le sandow aide.</b> Accroché au secteur, renvoyé sur un réa, ancré en bas de la ferrure : il compense le poids du foil, surtout à mi-course, quand le mât est à l'horizontale et pèse le plus.</li>
-        <li><b>Foil relevé : bloquer au taquet coinceur.</b> Le foil a fait un demi-tour par l'extérieur. Le mât est vertical au-dessus du plat-bord, l'aile tournée vers l'intérieur.</li>
-        <li><b>Pour redescendre :</b> choquer le bout en le retenant. Le foil redescend par l'extérieur sous son poids, puis on remet la goupille du sabot.</li>
+        <li><b>Foil relevé : bloquer au taquet coinceur.</b> Le foil a fait un demi-tour par l'extérieur. Le mât est vertical au-dessus du plat-bord, l'aile tournée vers l'intérieur. Pas de goupille dans cette position : le bout suffit, le foil ne pèse que son poids.</li>
+        <li><b>Pour redescendre :</b> choquer le bout en le retenant. Le foil redescend par l'extérieur sous son poids ; en arrivant, son tenon repousse la pointe chanfreinée de la goupille, qui s'enclenche seule. Le témoin orange sur le piston montre qu'elle est en place.</li>
       </ol>
     </div>
   </div>
@@ -112,7 +115,7 @@ ol.etapes li.actif::before{background:var(--housse)}
   <div class="commandes">
     <button id="arLecture">Pause</button>
     <button class="sec" data-ar="0">Déployé</button>
-    <button class="sec" data-ar="54">Cran intermédiaire</button>
+    <button class="sec" data-ar="54">Mi-course</button>
     <button class="sec" data-ar="180">Relevé</button>
     <input id="arCurseur" type="range" min="0" max="180" step="0.5" value="0" aria-label="Angle de relevage du foil arrière">
   </div>
@@ -124,17 +127,17 @@ ol.etapes li.actif::before{background:var(--housse)}
     <div class="carte">
       <h3>La manœuvre</h3>
       <ol class="etapes" id="arEtapes">
-        <li><b>Retirer la goupille.</b> Elle traverse le mât et la tête de safran, à 120 mm de l'axe. La tête a trois trous : déployé, un cran intermédiaire, relevé.</li>
+        <li><b>Libérer la goupille depuis le siège.</b> Elle traverse le mât et la tête de safran, à 120 mm de l'axe ; un piston à ressort la pousse, une tirette la tire par un câble qui court sur le pont arrière. La tête n'a qu'un trou, en bas : la goupille s'y enclenche seule quand le mât redescend.</li>
         <li><b>Haler le garant du palan.</b> Le bout s'enroule sur un secteur à rayons de 90 mm, claveté sur l'axe, à bâbord de la tête. Il descend à une poulie sur le tableau, juste à côté de l'axe de direction pour ne pas gêner le braquage, passe sur le pont arrière et rejoint un palan à six brins le long du plat-bord bâbord.</li>
         <li><b>Le mât bascule vers l'arrière.</b> Il pèse le plus quand il est à l'horizontale : 35 N·m, soit 65 N au garant grâce au palan, sans compter les frottements. Il faut reprendre 1,7 m de garant.</li>
-        <li><b>Mât relevé : bloquer au taquet</b> (x = −200), remettre la goupille dans le trou du haut.</li>
-        <li><b>Pour redescendre :</b> retirer la goupille, choquer le garant en le retenant, remettre la goupille en bas. Pas de rappel pour l'instant : un vérin à gaz est à étudier.</li>
+        <li><b>Relevé ou à mi-course : bloquer le garant au taquet</b> (x = −200). Pas de goupille dans ces positions : le palan tient le mât, qui ne pèse que son poids. En marche avant, la poussée de l'hélice tend à le rabattre vers le bas, ce que le palan retient.</li>
+        <li><b>Pour redescendre :</b> tirer la tirette, choquer le garant en le retenant : la goupille se réenclenche seule en bas. Pas de rappel pour l'instant : un vérin à gaz est à étudier.</li>
       </ol>
     </div>
   </div>
 
   <p class="note">Hypothèses du bilan de la CAO : 2,3 kg par foil avant, centre de gravité à 0,55 m de l'axe ; 6 kg pour le foil arrière avec son moteur, à 0,60 m. Ce sont des masses supposées, à remplacer par celles des foils réels. Les tractions sont calculées sans le sandow et sans frottement.<br>
-  Pas encore traités : le départ de la descente (relevé à la verticale, le foil ne redescend pas tout seul : il faut le décoller de sa butée), la tenue du sandow, la goupille du sabot à manœuvrer depuis le siège (elle est hors de la coque, à bout de bras), le contact des bouts avec la toile du pont.<br>
+  Pas encore traités : le départ de la descente (relevé à la verticale, le foil ne redescend pas tout seul : il faut le décoller de sa butée), la tenue du sandow, le piston du sabot réel (à trouver dans le commerce, ou à faire), l'étanchéité de sa gaine, le contact des bouts avec la toile du pont.<br>
   Schéma de principe à l'échelle, cotes tirées de <code>cad/phoebe_cad.py</code>. Étude de concept : rien n'est construit ni essayé.</p>
 </main>
 
@@ -163,7 +166,14 @@ ol.etapes li.actif::before{background:var(--housse)}
   }
   const cercle = (cx, cy, r, n = 20) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(2 * Math.PI * i / n), cy + r * Math.sin(2 * Math.PI * i / n)]);
 
-  const Z_EAU = 318;   // flottaison à 170 kg (quille à z = 140, tirant d'eau 178 mm)
+  const Z_EAU = 318;
+  // piston à ressort (axe perpendiculaire au dessin) et son témoin orange
+  const piston = (svg, cx, cy, ep = 1, op = 1) => {
+    const g = el(svg, 'g', { opacity: op });
+    el(g, 'circle', { cx, cy, r: 11, fill: 'var(--alu)', stroke: 'var(--trait)', 'stroke-width': 2 * ep });
+    return el(g, 'rect', { x: cx - 2.5, y: cy - 24, width: 5, height: 13, fill: 'var(--housse)' });
+  };
+   // flottaison à 170 kg (quille à z = 140, tirant d'eau 178 mm)
 
   // =====================================================================
   //  FOILS AVANT  (repère de la coupe : y vers bâbord, z vers le haut)
@@ -255,6 +265,7 @@ ol.etapes li.actif::before{background:var(--housse)}
   const sabot = [[357, 303], [440, 320], [479, 320], [479, 350], [440, 350], [357, 367]];
   for (const s of [1, -1]) el(V, 'polygon', { points: poly(sabot.map(p => scr(p, s))), fill: 'var(--alu)', stroke: 'var(--trait)', 'stroke-width': 2 });
   const foilsV = [foilAvant(el(V, 'g'), 1), foilAvant(el(V, 'g'), -1)];
+  const temV = [1, -1].map(s => piston(V, -s * 465, -335));
   const goupV = [1, -1].map(s => el(V, 'circle', { cx: -s * 465, cy: -335, r: 9, stroke: 'var(--trait)', 'stroke-width': 2 }));
   // étiquettes
   el(V, 'text', { x: -1400, y: -1400, 'font-size': 36, fill: 'var(--faible)', 'letter-spacing': 3 }, 'BÂBORD');
@@ -272,6 +283,7 @@ ol.etapes li.actif::before{background:var(--housse)}
   for (const q of [REA, ANCRE]) el(Zv, 'circle', { cx: -q[0], cy: -q[1], r: 7, fill: 'var(--toile)', stroke: 'var(--trait)', 'stroke-width': 2.5 });
   for (const y0 of [311, 252]) el(Zv, 'rect', { x: -(y0 + 16), y: -492, width: 16, height: 6, fill: 'var(--trait)' });
   const foilZ = foilAvant(el(Zv, 'g'), 1, .7);
+  const temZ = piston(Zv, -465, -335, .7);
   const goupZ = el(Zv, 'circle', { cx: -465, cy: -335, r: 6, stroke: 'var(--trait)', 'stroke-width': 2 });
   const tx = (x, y, t, o = {}) => el(Zv, 'text', { x, y, 'font-size': 15, ...o }, t);
   tx(-632, -690, 'secteur à gorge (r = 70 mm)');
@@ -290,6 +302,7 @@ ol.etapes li.actif::before{background:var(--housse)}
     const a = rad(aDeg);
     foilsV.forEach(o => majFoilAvant(o, a));
     majFoilAvant(foilZ, a);
+    for (const t of temV.concat([temZ])) t.style.opacity = goupille ? 1 : .15;
     for (const g of goupV.concat([goupZ])) set(g, { fill: goupille ? 'var(--trait)' : 'none', 'stroke-dasharray': goupille ? '' : '3 3' });
     set(lblGoup, {}); lblGoup.textContent = goupille ? 'goupille en place' : 'goupille retirée';
     lblGoup.setAttribute('fill', goupille ? 'var(--encre)' : 'var(--housse)');
@@ -321,7 +334,7 @@ ol.etapes li.actif::before{background:var(--housse)}
   const zPont = x => { let p = PROFIL[0]; for (const q of PROFIL) if (q[0] <= x) p = q; return p[2] + 26; };
   const dA = Math.hypot(POULIE[0] - LX, POULIE[1] - LZ);
   const A_TAN_AR = deg(Math.atan2(POULIE[1] - LZ, POULIE[0] - LX) + Math.acos(R_AR / dA));   // ≈ 22° : le bout quitte le dessus du secteur
-  const TROUS = [270, 216, 90];
+  const TROUS = [270];   // un seul trou : relevé ou à mi-course, le palan tient le mât
 
   // repère du mât : d le long du mât (vers le bas une fois déployé), f vers le bord d'attaque
   function repere(b) {
@@ -345,6 +358,7 @@ ol.etapes li.actif::before{background:var(--housse)}
     el(svg, 'polygon', { points: poly(enveloppe(pj).map(S2)), fill: 'var(--alu)', stroke: 'var(--trait)', 'stroke-width': 2 * ep, opacity: .9 });
     o.trous = TROUS.map(a => el(svg, 'circle', { cx: LX + R_GOU * Math.cos(rad(a)), cy: -(LZ + R_GOU * Math.sin(rad(a))), r: 10, fill: 'var(--toile)', stroke: 'var(--trait)', 'stroke-width': 2 * ep }));
     el(svg, 'circle', { cx: XP, cy: -600, r: 9, fill: 'var(--trait)' });
+    o.tem = piston(svg, LX, -(LZ - R_GOU), ep);
     o.secteur = el(svg, 'g');
     el(o.secteur, 'circle', { cx: LX, cy: -LZ, r: R_AR - 9, fill: 'none', stroke: 'var(--alu)', 'stroke-width': 18 });
     el(o.secteur, 'circle', { cx: LX, cy: -LZ, r: R_AR, fill: 'none', stroke: 'var(--trait)', 'stroke-width': 2 * ep });
@@ -364,6 +378,7 @@ ol.etapes li.actif::before{background:var(--housse)}
     set(o.tuyere, { points: rectM(M, 645, 835, -190, -105) });
     o.secteur.setAttribute('transform', `rotate(${b} ${LX} ${-LZ})`);
     const pg = S2(M(R_GOU, 0));
+    o.tem.style.opacity = goupille ? 1 : .15;
     set(o.goup, { cx: pg[0], cy: pg[1], fill: goupille ? 'var(--trait)' : 'none', 'stroke-dasharray': goupille ? '' : '3 3' });
     // bout : de son attache, enroulé par-dessus le secteur jusqu'au point de départ, puis la poulie du tableau
     const aa = rad(202.1 - b), at = rad(A_TAN_AR), p = [];
@@ -405,7 +420,7 @@ ol.etapes li.actif::before{background:var(--housse)}
   const boutZ = el(Za, 'polyline', { fill: 'none', stroke: 'var(--housse)', 'stroke-width': 5 });
   const tz = (x, y, t, o = {}) => el(Za, 'text', { x, y, 'font-size': 12, ...o }, t);
   tz(-1652, -778, 'secteur à rayons (r = 90 mm), claveté sur l’axe');
-  tz(-1652, -762, 'trois trous : déployé, cran intermédiaire, relevé', { fill: 'var(--faible)' });
+  tz(-1652, -762, 'piston à ressort au trou du bas, commandé par câble', { fill: 'var(--faible)' });
   tz(-1300, -655, 'palonnier de direction');
   tz(-1268, -560, 'poulie du tableau');
   tz(-1335, -338, 'axe de direction', { 'text-anchor': 'end', fill: 'var(--faible)' });
@@ -481,7 +496,6 @@ ol.etapes li.actif::before{background:var(--housse)}
       else {
         if (st.cible !== null) { st.a += (st.cible - st.a) * .1; if (Math.abs(st.cible - st.a) < .1) { st.a = st.cible; st.cible = null; } }
         r = etapeManuelle(st.a);
-        if (etapesArriere && Math.abs(st.a - 54) < .5) r = { g: true, e: [3] };
       }
       curseur.value = st.a;
       dessine(st.a, r.g, r.e);

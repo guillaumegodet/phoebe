@@ -139,6 +139,8 @@ class Params:
     seat_back: float = 645.0
     seat_angle: float = 49.4
     hip_x: float = -280.0           # articulation de hanche du pilote, siège en butée arrière (repère d'ergonomie)
+    tir_x: tuple = (-420.0, -385.0, -350.0)   # tirettes de goupilles sur les longerons des leviers (arrière, milieu, avant)
+    taquet_console_x: float = 30.0  # taquet du bout de relevage de la console avant, plat-bord tribord
     hip_z: float = 360.0
     seat_travel: float = 180.0      # réglage du siège vers l'avant, sur ses rails, pour les pilotes plus petits
     leg_ratio: float = 0.503        # (hanche -> axe de pédale, jambe tendue) / taille du pilote, à l'estime
@@ -720,7 +722,7 @@ def build(outdir, apercu=True):
     g0, g1 = P.rud_gz
     parts.append(("axe_direction_arriere", cyl((xp, 0, g0 - 20), (xp, 0, g1 + 10), 6), STEEL))
     parts.append(("bloc_pivot_safran", bx(xp - 18, xp + 18, -11, 11, g0 + 6, g1 - 6), ALU))
-    locks = [(Lx + P.rud_lock_r * math.cos(math.radians(a)), Lz + P.rud_lock_r * math.sin(math.radians(a))) for a in (270, 216, 90)]
+    locks = [(Lx + P.rud_lock_r * math.cos(math.radians(a)), Lz + P.rud_lock_r * math.sin(math.radians(a))) for a in (270,)]   # un seul trou, en bas : relevé ou à mi-course, le palan tient le mât (18 novembre 2026)
     zb_ = P.rud_bar_z                                         # corne des joues : porte le palonnier sur l'axe de direction, au-dessus du pont
     rc = unary_union([Point(xp, g0 + 30).buffer(18), Point(xp, g1 - 28).buffer(18), Point(Lx, Lz).buffer(45), Point(xp, zb_).buffer(20)]
                      + [Point(*q).buffer(22) for q in locks]).convex_hull
@@ -920,14 +922,74 @@ def build(outdir, apercu=True):
     parts.append(("etrier_frein_avant", bx(A[0] - 60, A[0] - 30, -44.5, -34, A[1] + 50, A[1] + 85), ALU))
     for sg, tag, nm in ((1, "babord", "arriere_double_tirage"), (-1, "tribord", "avant")):
         parts.append((f"levier_frein_{nm}", cyl((xl + 21, sg * yl, zgr - 15), (xl + 45, sg * yl, zgr - 100), 5), ALU))
-    out_ = lambda sg: [(-560, sg * 320, 480), (-600, sg * (yin - 5), 520)]     # sortie par-dessus le plat-bord, au pivot du bras
+    out_ = lambda sg: [(-530, sg * 320, 488), (-548, sg * (yin - 5), 528)]     # sortie par-dessus le plat-bord, devant le piston de verrou du bras
     parts.append(("gaine_frein_arriere_babord", gaine([(xl - 14, yl + 6, zgr - 125), (xl - 40, yl + 8, 468), (-300, 270, 458), (-440, 278, 450)] + out_(1)), RUBBER))
     parts.append(("gaine_frein_arriere_tribord", gaine([(xl - 14, yl - 6, zgr - 125), (xl - 40, yl - 10, 462), (-330, 248, 440), (-440, 244, 420),
         (-490, 225, 400), (-535, 150, 438), (-560, 0, 465), (-560, -200, 462), (-560, -280, 448)] + out_(-1)), RUBBER))
     parts.append(("gaine_frein_avant", gaine([(xl + 14, -yl + 6, zgr - 125), (xl + 50, -yl + 8, 470), (-80, -yl + 8, 452), (100, -256, gz(100, 20)),
         (320, -286, gz(320, 18)), (540, -268, gz(540, 18)), (760, -222, gz(760, 18)), (900, -178, 508), (1014, -98, 538), (1170, -60, 546),
         (1262, -36, 562), (1340, -30, 566), (1420, -36, 480), (1468, -36, 420), (A[0] - 45, -39, A[1] + 87)]), RUBBER))
-    flats[:] = [f if len(f) == 6 else f + ('CONTREPLAQUE',) for f in flats]
+
+    # --- 8. goupilles commandées depuis le siège (18 novembre 2026)
+    # Chaque goupille de position chargée (foils avant déployés, bras arrière, console avant, mât arrière) est poussée par
+    # un ressort dans un piston : elle s'enclenche seule quand la pièce arrive en place (pointe chanfreinée, comme un pêne
+    # de porte) et se libère par un câble sous gaine, depuis une tirette sur le longeron des leviers. Un témoin sur le
+    # piston montre qu'elle est en place. Sous charge, la goupille travaille en cisaillement : on ne peut pas la tirer.
+    ORANGE = (0.85, 0.38, 0.17); rP, rI, lP = 11.0, 5.5, 42.0          # piston : rayon, alésage, longueur
+    def tirette(sg, tx, tag):
+        yc = sg * (yl + 23)
+        return [(f"tirette_corps_{tag}", bx(tx - 15, tx + 15, *sy(sg, yl + 14, yl + 32), zl + 18, zl + 30), ALU),
+                (f"tirette_tige_{tag}", cyl((tx, yc, zl + 30), (tx, yc, zl + 52), 3), STEEL),
+                (f"poignee_tirette_{tag}", cyl((tx, yc - 16, zl + 57), (tx, yc + 16, zl + 57), 6), ORANGE)]   # en travers : les tirettes sont à 35 mm
+    TX = {"avant": P.tir_x[2], "milieu": P.tir_x[1], "arriere": P.tir_x[0]}
+    xs_ = P.x_frame_foil
+    for sg, tag in ((1, "babord"), (-1, "tribord")):
+        # sabot du foil avant : piston sur l'oreille arrière, goupille dans l'axe X, gaine par-dessus le plat-bord
+        yS, zS_ = sg * P.shoe_pin_y, P.shoe_z; x0 = xs_ - 24
+        parts.append((f"piston_sabot_{tag}", ring((x0, yS, zS_), (x0 - lP, yS, zS_), rP, rI), ALU))
+        parts.append((f"temoin_sabot_{tag}", cyl((x0 - 21, yS, zS_ + rP - 1), (x0 - 21, yS, zS_ + rP + 12), 2.5), ORANGE))
+        tx = TX["avant"]
+        parts.append((f"gaine_sabot_{tag}", gaine([(x0 - lP, yS, zS_), (x0 - lP - 30, sg * 455, 370), (-20, sg * 425, 440), (-35, sg * 390, 482),
+            (-45, sg * 340, 480), (-60, sg * 300, 440), (-80, sg * 280, 412), (-120, sg * 292, 410), (-150, sg * 298, 405), (-260, sg * 296, 405), (-300, sg * 297, 398), (-310, sg * 297, 388),
+            (tx + 23, sg * 297, 372), (tx + 15, sg * (yl + 23), zl + 24)]), RUBBER))
+        parts += tirette(sg, tx, f"sabot_{tag}")
+        # bras arrière : piston côté intérieur de l'équerre de verrou, goupille dans l'axe Y
+        yq0 = sg * (yin - 8); yq1 = sg * (yin - 8 - lP); zq = zS + P.arm_lock_r
+        parts.append((f"piston_verrou_bras_{tag}", ring((xa, yq0, zq), (xa, yq1, zq), rP, rI), ALU))
+        parts.append((f"temoin_verrou_bras_{tag}", cyl((xa, sg * (yin - 30), zq + rP - 1), (xa, sg * (yin - 30), zq + rP + 12), 2.5), ORANGE))
+        tx = TX["milieu"] if sg > 0 else TX["arriere"]
+        passe = [(-470, sg * 300, 410), (-440, sg * 300, 386), (tx - 10 - 16, sg * 300, 378)] if sg > 0 else [(-470, sg * 280, 405), (-445, sg * 282, 376)]
+        parts.append((f"gaine_verrou_bras_{tag}", gaine([(xa, yq1, zq), (xa + 12, sg * 300, zq - 20), (-520, sg * 290, 445)] + passe
+            + [(tx - 15, sg * (yl + 23), zl + 24)]), RUBBER))
+        parts += tirette(sg, tx, f"verrou_bras_{tag}")
+    # console de direction avant : piston sur la joue tribord, gaine le long des gaines de direction tribord
+    xk, zk_ = P.fork_px, P.fork_kz
+    parts.append(("piston_goupille_direction", ring((xk, -25, zk_), (xk, -25 - lP, zk_), rP, rI), ALU))
+    parts.append(("temoin_goupille_direction", cyl((xk, -46, zk_ + rP - 1), (xk, -46, zk_ + rP + 12), 2.5), ORANGE))
+    tx = TX["milieu"]
+    parts.append(("gaine_goupille_direction", gaine([(xk, -25 - lP, zk_), (1290, -95, 440), (1255, -112, 470), (1215, -125, 508), (1170, -110, 536), (1014, -138, 545),
+        (900, -205, 485), (760, -225, gz(760, 50)), (540, -265, gz(540, 50)), (320, -282, gz(320, 50)), (100, -270, 400), (-80, -278, 415),
+        (-120, -292, 412), (-150, -298, 408), (-260, -296, 406), (-300, -298, 398), (-330, -300, 388), (-362, -300, 378), (tx + 15, -(yl + 23), zl + 24)]), RUBBER))
+    parts += tirette(-1, tx, "goupille_direction")
+    # relevage de la console : bout frappé sur le bras de console, au-dessus de l'axe, jusqu'à un taquet sur le plat-bord tribord
+    xe_ = P.fork_px + 0.6 * (H[0] - P.fork_px); ze_ = P.fork_pz + 0.6 * (H[1] - P.fork_pz) + 18
+    parts.append(("oeil_relevage_direction", cyl((xe_, 12, ze_), (xe_, 40, ze_), 5), STEEL))   # à bâbord : la gaine du frein avant longe le tribord
+    xq_ = P.taquet_console_x; yq_ = -(hb(xq_ / P.HL) - P.stringer / 2); zq_ = zg(xq_ / P.HL)
+    parts.append(("bout_relevage_direction", gaine([(xe_, 40, ze_), (1300, 42, 570), (1200, 45, 556), (1100, 30, 548), (1014, -20, 545),
+        (900, -120, 505), (760, -195, gz(760, 15)), (540, -240, gz(540, 15)), (320, -255, gz(320, 15)), (100, -235, gz(100, 15)), (70, -280, 472),
+        (xq_, yq_, zq_ + 8)], 2.5), ORANGE))
+    parts.append(("taquet_relevage_direction", bx(xq_ - 18, xq_ + 18, yq_ - 8, yq_ + 8, zq_, zq_ + 5.5), ALU))
+    # mât arrière : piston sur la joue bâbord de la tête de safran, au trou du bas ; gaine sur le pont arrière, le long du bout de relevage
+    xm, zm = locks[0]
+    parts.append(("piston_safran", ring((xm, 17, zm), (xm, 17 + lP, zm), rP, rI), ALU))
+    parts.append(("temoin_safran", cyl((xm, 38, zm + rP - 1), (xm, 38, zm + rP + 12), 2.5), ORANGE))
+    tx = TX["arriere"]
+    parts.append(("gaine_safran", gaine([(xm, 17 + lP, zm), (-1360, 80, 440), (-1318, 84, 500), (-1300, 90, zd(-1300, 90) + 6),
+        (-1200, 100, zd(-1200, 100)), (-1090, 155, zd(-1090, 155)), (-975, 195, zd(-975, 195)), (-870, 230, zd(-870, 230)),
+        (-800, 262, zd(-800, 262) + 4), (-760, 255, 468), (-700, 250, 440), (-620, 240, 430), (-540, 258, 410), (-470, 270, 392),
+        (-450, 278, 372), (tx - 15, yl + 23, zl + 24)]), RUBBER))
+    parts += tirette(1, tx, "safran")
+    flats[:] =[f if len(f) == 6 else f + ('CONTREPLAQUE',) for f in flats]
 
     # lisses (lofts de sections carrées)
     xs = np.linspace(P.x_transom - P.t_plate / 2, 1255, 42); h = P.stringer / 2

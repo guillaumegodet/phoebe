@@ -187,7 +187,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <ul>
     <li>Deux foils avant en L pivotent sur le plat-bord. Repliés, ils se rejoignent au-dessus du pilote et servent d'arceau de toit.</li>
     <li>Un foil arrière en T, relevable comme un safran, porte le moteur et sert de gouvernail. Relevé, il fait mât de signalisation.</li>
-    <li>Relevage depuis le siège : chaque foil porte un secteur à gorge sur lequel s'enroule un bout, repris par un taquet sur le plat-bord. Un sandow compense le poids des foils avant ; un palan à six brins démultiplie l'effort pour le foil arrière et son moteur.</li>
+    <li>Relevage depuis le siège : chaque foil porte un secteur à gorge sur lequel s'enroule un bout, repris par un taquet sur le plat-bord. Un sandow compense le poids des foils avant ; un palan à six brins démultiplie l'effort pour le foil arrière et son moteur. Les goupilles des positions chargées (foils avant déployés, bras arrière, console avant, mât arrière) sont poussées par un ressort : elles s'enclenchent seules et se libèrent depuis le siège par des tirettes et des câbles sous gaine ; un témoin orange montre qu'elles sont en place.</li>
   </ul>
   <h3>Option ailes du commerce (bouton « Ailes du commerce »)</h3>
   <ul>
@@ -626,6 +626,29 @@ addP(tube([V(-0.795,0.3,0),V(-1.0,0.33,0),V(-1.26,0.44,0),V(-1.32,0.5,0)],0.005,
   const redM=new THREE.MeshStandardMaterial({color:0xd8261c,roughness:0.5});
   const kill=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.03,12),redM);kill.position.set(-0.08,0.49,0.355);craft.add(kill);
   craft.add(tube([V(-0.08,0.5,0.355),V(-0.14,0.44,0.3),V(-0.2,0.47,0.24),V(-0.26,0.42,0.17)],0.003,redM));
+})();
+
+// goupilles commandées depuis le siège : pistons à ressort, témoins, gaines et tirettes (tracé du modèle CAO, 18 novembre 2026)
+(function(){
+  const C=(x,y,z)=>V(x/1000,z/1000,-y/1000);   // repère de la CAO (mm) vers celui de la maquette
+  const temM=new THREE.MeshStandardMaterial({color:0xd9622b,roughness:0.5});
+  const piston=(a,b,t,grp)=>{const g=grp||craft;g.add(cyl(a,b,0.011,M.alu,12));g.add(cyl(t,t.clone().add(V(0,0.013,0)),0.0025,temM,6));};
+  const tirette=(s,x)=>{const y=s*(285);const b=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.012,0.018),M.alu);b.position.copy(C(x,y,359));craft.add(b);craft.add(cyl(C(x,y,365.0),C(x,y,387.0),0.003,M.alu,6));craft.add(cyl(C(x-18,y,392.0),C(x+18,y,392.0),0.006,temM,8));};
+  piston(C(76.0,465.0,335.0),C(34.0,465.0,335.0),C(55.0,465.0,345.0));
+  addP(tube([C(34,465,335),C(4,455,370),C(-20,425,440),C(-35,390,482),C(-45,340,480),C(-60,300,440),C(-80,280,412),C(-260,280,405),C(-300,290,398),C(-310,297,388),C(-327,297,372),C(-335,285,359)],0.003,M.tyre));  tirette(1,-350.0);
+  piston(C(-571.5,361.0,490.0),C(-571.5,319.0,490.0),C(-571.5,339.0,500.0));
+  addP(tube([C(-572,319,490),C(-560,300,470),C(-520,290,445),C(-470,300,410),C(-440,300,386),C(-411,300,378),C(-400,285,359)],0.003,M.tyre));  tirette(1,-385.0);
+  piston(C(76.0,-465.0,335.0),C(34.0,-465.0,335.0),C(55.0,-465.0,345.0));
+  addP(tube([C(34,-465,335),C(4,-455,370),C(-20,-425,440),C(-35,-390,482),C(-45,-340,480),C(-60,-300,440),C(-80,-280,412),C(-260,-280,405),C(-300,-290,398),C(-310,-297,388),C(-327,-297,372),C(-335,-285,359)],0.003,M.tyre));  tirette(-1,-350.0);
+  piston(C(-571.5,-361.0,490.0),C(-571.5,-319.0,490.0),C(-571.5,-339.0,500.0));
+  addP(tube([C(-572,-319,490),C(-560,-300,470),C(-520,-290,445),C(-470,-280,405),C(-445,-282,376),C(-435,-285,359)],0.003,M.tyre));  tirette(-1,-420.0);
+  piston(C(1305.0,-25,425.0),C(1305.0,-67,425.0),C(1305.0,-46,435.0));
+  addP(tube([C(1305,-67,425),C(1290,-90,440),C(1255,-95,470),C(1170,-100,532),C(1014,-138,545),C(900,-212,512),C(760,-252,432),C(540,-298,424),C(320,-316,418),C(100,-270,400),C(-80,-278,415),C(-260,-280,410),C(-300,-292,402),C(-330,-300,388),C(-362,-300,378),C(-370,-285,359)],0.003,M.tyre));  tirette(-1,-385.0);
+  craft.add(tube([C(1375,-40,554),C(1300,-42,566),C(1200,-42,554),C(1100,-60,545),C(1014,-80,540),C(900,-180,495),C(760,-240,452),C(540,-285,444),C(320,-305,438),C(100,-272,435),C(60,-320,462),C(30,-361,468)],0.003,boutM));
+  const tq=new THREE.Mesh(new THREE.BoxGeometry(0.036,0.008,0.016),M.alu);tq.position.copy(C(30.0,-361,463));craft.add(tq);
+  // mât arrière : le piston est sur la tête de safran, qui pivote avec la direction
+  piston(C(-75.0,17,-200.0),C(-75.0,59,-200.0),C(-75.0,38,-190.0),headG);
+  addP(tube([C(-1400,59,400),C(-1360,80,440),C(-1318,84,500),C(-1300,90,564),C(-1200,100,550),C(-1090,155,537),C(-975,195,525),C(-870,230,515),C(-800,262,510),C(-760,255,468),C(-700,250,440),C(-620,240,430),C(-540,258,410),C(-470,270,392),C(-450,278,372),C(-435,285,359)],0.003,M.tyre));  tirette(1,-420.0);
 })();
 
 /* ---------- phares, batterie, détails ---------- */
