@@ -1,6 +1,6 @@
 # Phoebe : mémoire du projet
 
-Ce fichier garde l'état du projet d'une session de travail à l'autre : décisions prises, chiffres de référence, points ouverts. À mettre à jour à chaque évolution notable. Dernière mise à jour : 18 novembre 2026.
+Ce fichier garde l'état du projet d'une session de travail à l'autre : décisions prises, chiffres de référence, points ouverts. À mettre à jour à chaque évolution notable. Dernière mise à jour : 30 novembre 2026.
 
 ## Le projet
 
