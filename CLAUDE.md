@@ -1,6 +1,6 @@
 # Phoebe : mémoire du projet
 
-Ce fichier garde l'état du projet d'une session de travail à l'autre : décisions prises, chiffres de référence, points ouverts. À mettre à jour à chaque évolution notable. Dernière mise à jour : 18 novembre 2026.
+Ce fichier garde l'état du projet d'une session de travail à l'autre : décisions prises, chiffres de référence, points ouverts. À mettre à jour à chaque évolution notable. Dernière mise à jour : 30 novembre 2026.
 
 ## Le projet
 
@@ -17,6 +17,7 @@ Intentions de départ : carrosserie low-tech, très légère mais solide ; passa
 - Roues arrière motrices et roue avant directrice placée devant l'étrave, plutôt qu'une roue avant motrice, qui aurait traversé la coque.
 - Roues arrière derrière l'arbre transversal (17 novembre 2026), pour charger la roue avant : voir « Devis de masses ».
 - Batterie de 2 kWh, à l'avant du cockpit (18 novembre 2026), en deux caissons de part et d'autre de l'étrave.
+- Foils du commerce pour le prototype (30 novembre 2026), pour voler à plus basse vitesse : deux foils Tribord WNG500 à aile de 1 200 cm² à l'avant, un foil Tribord WNG500 de 1 900 cm² à l'arrière. Voir « Foils du commerce pour le prototype ». La CAO n'est pas encore reprise.
 - Le projet ne se présente pas comme dérivé d'un autre véhicule : aucune référence à un projet d'origine, ni dans le dépôt ni sur le site.
 - Une seule machine électrique sur l'arbre transversal, au sec (17 novembre 2026) : moteur d'assistance sur route, génératrice sur l'eau. Elle remplace le moteur de pédalier, abandonné. Pas de moteurs-roues.
 - Objectif : le vol sur foils. Donc un second moteur, immergé, au pied du foil arrière, commandé depuis les leviers.
@@ -183,6 +184,24 @@ Idée venue des dériveurs à foils BirdyFish et Ioda (Saint-Herblain). Une vari
 
 **Pédalier électrique sur l'eau (« pedal-by-wire »).** Aucune chaîne ne peut atteindre le moteur immergé, et roues relevées la transmission tourne à vide. La machine d'arbre sert donc de génératrice : elle oppose une résistance au pédalage, mesure la puissance fournie (tension × courant) et la renvoie sur le bus 48 V. Règle de poussée retenue : poussée = gâchette + k × puissance pédalée, plafonnée ; la gâchette donne la base, les jambes modulent (voler avec k seul demanderait 125 à 200 W en continu). Mesure lissée sur au moins un tour de pédalier ; descente progressive de la poussée sur 1 à 2 s quand on cesse de pédaler, pour ne pas faire retomber la coque. Si le bus CAN ou la génératrice tombe : retour à la gâchette seule. Le coupe-circuit à cordon coupe les deux variateurs. Les huit vitesses du moyeu servent aussi sur l'eau : elles règlent la cadence. Ni roue libre ni crabot au départ : les roues relevées tournent dans le vide. **Risque principal : la sensation sous les pieds.** Sans inertie, la génératrice freine aussi aux points morts ; le freinage doit croître avec la vitesse (comme un home-trainer), pas être constant. À valider d'abord sur un établi (pédalier, machine, variateur), avant toute autre dépense. L'énergie pédalée est consommée aussitôt par le moteur immergé : environ 8 à 10 % de courant en moins, pas une recharge.
 
+## Foils du commerce pour le prototype (décision du 30 novembre 2026)
+
+Objectif de Guillaume : voler à plus basse vitesse, avec du matériel du commerce pour le prototype. Il a retenu trois foils de wingfoil en aluminium Tribord WNG500 (Decathlon) : deux ailes de 1 200 cm² sur les côtés, une aile de 1 900 cm² à l'arrière. **La CAO garde encore les foils en L** : seule la maquette montre cette configuration, par le bouton « Ailes du commerce ». Les sections « Sabot de verrouillage », « Ferrure porteuse » et « Relevage des foils » décrivent toujours les L.
+
+- **Cotes relevées sur les fiches Decathlon** (30 novembre 2026) : mât de 80 cm, 1,8 kg, vis M8 ; fuselage de 62 cm ; aile 1200 : 870 mm d'envergure, corde de 171 mm, 1,1 kg ; aile 1900 : 1 070 mm, corde de 209 mm, 1,5 kg ; stabilisateur de 300 cm² : 468 mm, 290 g ; foil complet : 4,9 kg en version 1500. Prix : foil complet 575 à 625 €, mât seul 100 €, aile seule 200 à 250 €, soit environ 1 800 € pour trois foils neufs.
+- **Avant** : mât, fuselage scié derrière le mât, aile 1200, sans stabilisateur ; environ 4 kg par foil. Déployées, les ailes laissent 13 cm entre leurs bouts sous la coque ; envergure totale de 1,87 m.
+- **Pivot sous le sabot** : pour rester sous 1 m sur route, le mât avant pivote de 90° avant d'être relevé, et l'aile se range dans l'axe de la coque. La charnière porte un tronçon fixe de 17 cm, qui garde le tenon, le sabot et le secteur de relevage ; dessous, un plateau tournant (axe central, doigt d'indexage à deux positions) reçoit la platine du mât. Avec le mât de 80 cm, l'aile est à 0,98 m sous la charnière, 13 cm plus bas que les L, et à 1,47 m du sol une fois rangée. **Pièce à concevoir**, avec sa commande depuis le siège.
+- **Arrière** : foil complet avec son stabilisateur ; le moteur est serré sur le mât, environ 15 cm au-dessus du fuselage, pour que la tuyère ne le touche pas. **Relevée, l'aile fait 1,07 m de large**, 7 cm de plus que la largeur sur route : accepté par Guillaume. Une aile de 1 500 cm² (970 mm) passerait, mais ne laisse qu'environ 2 cm de marge de stabilité.
+- **Vol, à l'estime** (170 kg, aile supposée 22 cm devant le mât, donc 65 % du poids devant) : décollage vers 13 km/h avec un coefficient de portance de 0,7, contre 23 km/h avec les L. Finesse de 11 à 12 : 0,9 à 1,3 kW entre 15 et 18 km/h (rendement de 0,6), soit 1 h 30 à 2 h avec 2 kWh. Pointe du décollage non chiffrée.
+- **Stabilité en tangage** : c'est la grande aile arrière qui la donne. Foyer environ 8 cm derrière le centre de gravité, avec des pentes de portance et une déflexion estimées. Avec 2 × 1 500 cm² devant et une petite aile derrière (première version de l'option), le foyer passait devant le centre de gravité.
+- **Structure** : la portance passe presque dans l'axe du mât, soit environ 30 N·m autour de la charnière au lieu de 162, et elle s'applique à 0,50 m de l'axe au lieu de 0,68 m. La ferrure avant descendrait vers 110 MPa à trois fois la charge au lieu de 180 : à recalculer dans le script. En contrepartie, l'aile en avant du mât donne environ 120 N·m de moment à piquer sur le pivot et la charnière.
+- **Masse** : 5 à 6 kg de plus que les foils supposés jusqu'ici. Devis de masses et `mass_ref` non repris.
+- **Non trouvé sur les fiches, à mesurer** : la distance entre l'aile et le mât sur le fuselage (toute la marge de stabilité en dépend), l'entraxe de la platine (163 × 90 mm chez Gong), la corde et l'épaisseur du mât.
+- **Bride du moteur** : des brides pour le Flipsky 65161 existent pour les mâts Gong V2, Axis 19 mm et Slingshot ; aucune trouvée pour le mât Tribord. À faire faire, ou prendre un autre mât à l'arrière.
+- **Ordre des essais proposé** : faire voler d'abord sans pivot, en démontant les deux ailes avant pour la route, pour valider la stabilité et la puissance avant de dessiner le pivot.
+- **Autres ailes regardées** : Levitaz Shaka M (1 500 cm², 73 cm), Slingshot One-Lock 1250 (817 mm, 1,36 kg), Duotone Spirit Surf 1250 (743 mm), Gong X-Over V3 1100 (840 mm), Sroka Classique 2000 (1,09 m). Mât Gong alu V3 de 70 cm à 69 €, si la profondeur de 0,98 m gêne.
+- **Écarté** : des foils en V perçant la surface à l'avant (45°, corde de 200 mm) se règlent seuls et décollent vers 13 à 15 km/h, mais ne sont pas du commerce, élargissent à 2,3 m et mettent environ 1 kN·m sur la charnière.
+
 ## Propriété intellectuelle
 
 - Le dépôt GitHub et le site sont **publics** depuis novembre 2026. En droit européen des brevets, ce qui a été rendu public ne peut plus être breveté (pas de délai de grâce) : ne rien publier de nouveau qui pourrait l'être avant d'avoir vu un conseil en propriété industrielle.
@@ -193,7 +212,7 @@ Idée venue des dériveurs à foils BirdyFish et Ioda (Saint-Herblain). Une vari
 
 1. **Couple porteur des foils avant** : le contreplaqué seul ne passait pas le moment des foils au-dessus de la poutre. Une ferrure porteuse en aluminium le reprend (180 MPa à trois fois la charge, marge de 1,3 : à épaissir à 8 mm, voir « Ferrure porteuse »). À valider par essai statique, flambement compris. La goupille du sabot se libère depuis le siège par une tirette (voir « Goupilles commandées depuis le siège »).
 2. **Couple porteur arrière et verrou des bras** : le contreplaqué seul ne passait pas le poids d'une roue à l'autre ; une ferrure en aluminium le reprend. La goupille de bras reçoit 3,9 kN à trois fois la charge, renvoyés au plat-bord par une éclisse. L'arbre demande un acier à haute limite élastique. Voir « Ferrure porteuse arrière ».
-3. **Régulation d'altitude des foils** : non conçue (palpeurs, foils en V ou volets).
+3. **Régulation d'altitude des foils** : non conçue (palpeurs, foils en V ou volets). Avec les ailes du commerce, immergées et sans volet, ni la hauteur ni le roulis ne se règlent seuls : pour les premiers essais, incidence du foil arrière réglable au levier et vol bas ; ensuite un palpeur par aile avant si besoin.
 4. **Largeur de 1,00 m**, imposée par les moyeux arrière standard. La réduire demande des roues en porte-à-faux.
 5. **Roue arrière relevée** : réglé le 18 novembre 2026 en portant le relevage à 90° (62 mm au-dessus de la flottaison coque à plat, environ 5 cm avec l'assiette réelle, 42 mm avec un enfant). Reste à vérifier : la boucle des gaines de frein arrière, plus longue, et la gêne pour monter à bord, la roue relevée étant plus près du siège.
 6. **Moyeu gauche** : roue libre inversée nécessaire.
@@ -209,9 +228,11 @@ Idée venue des dériveurs à foils BirdyFish et Ioda (Saint-Herblain). Une vari
 16. **Ligne de chaîne** : le caisson impose y = −35, un pédalier courant donne environ 45 mm. Le boîtier est décalé de 10 mm vers bâbord, donc les pédales aussi.
 17. **Eau dans le caisson** : les lumières l'ouvrent sur le cockpit. Prévoir un nable de vidange, et vérifier que le caisson ne relie pas les deux compartiments étanches.
 18. **Mode sieste et couronne** : la couronne de la machine d'arbre limite l'inclinaison du dossier. La maquette prend 28° avec le siège avancé de 180 mm (toute la course des rails) : 16 mm au-dessus de la couronne d'après les cotes de la CAO. À 24°, il la touchait. Non modélisé dans la CAO.
+19. **Pivot des mâts avant** (foils du commerce) : il doit tourner de 90° puis se bloquer sans jeu en vol, sous l'eau, et se commander depuis le siège. Non conçu. L'aile arrière relevée dépasse de 7 cm la largeur de 1 m.
 
 ## Ce qui reste à faire
 
+- **Foils du commerce** : mesurer les cotes manquantes sur un foil réel, puis reprendre la CAO (mâts, ailes, pivot sous le sabot, tête de safran), le devis de masses, la ferrure avant et le relevage. Trouver ou faire faire la bride du moteur.
 - **Batterie de 2 kWh** : dessiner ses caissons étanches, leurs sangles et le câble de puissance ; choisir le pack réel et vérifier son encombrement.
 - **Ferrure porteuse avant** : passer à 8 mm (marge de 1,3 seulement à trois fois la charge avec 80 % du poids sur les foils avant).
 - **Moteur immergé** : choisir le variateur et la limite de courant, chiffrer la pointe du décollage.
@@ -239,7 +260,7 @@ Idée venue des dériveurs à foils BirdyFish et Ioda (Saint-Herblain). Une vari
 - Sur le poste Windows de Guillaume, Python n'est pas dans le PATH : l'environnement est dans `.venv` (créé avec `uv venv --python 3.12`), à lancer par `.venv/Scripts/python.exe`. Préfixer par `PYTHONIOENCODING=utf-8` pour l'affichage des accents.
 - Les tubes souples (gaines, fourreau de chaîne) sont des balayages le long d'une liste de points de passage. Ils montrent un cheminement, pas une longueur de câble.
 - Les cotes des pièces du commerce (paliers UCP205, platine de mât 165 × 90, moyeu de 110 mm) sont notées de mémoire : les vérifier sur les fiches des fournisseurs avant de découper.
-- `maquette/index.html` : maquette 3D de communication (three.js, un seul fichier). Elle sert à montrer le concept, pas à coter. Réalignée sur la CAO le 16 novembre 2026 (largeur, foils, fourche, pédalier, chaîne, leviers, câbles, pilote de 1,85 m), puis le 17 pour le moyeu à vitesses, la machine d'arbre, les sabots et les foils à coude arrondi : ses cotes sont recopiées à la main, à reprendre après chaque évolution du modèle. Pour la contrôler sans navigateur piloté : capture avec Chrome en mode headless, l'ancre `#capture` masque l'interface.
+- `maquette/index.html` : maquette 3D de communication (three.js, un seul fichier). Elle sert à montrer le concept, pas à coter. Réalignée sur la CAO le 16 novembre 2026 (largeur, foils, fourche, pédalier, chaîne, leviers, câbles, pilote de 1,85 m), puis le 17 pour le moyeu à vitesses, la machine d'arbre, les sabots et les foils à coude arrondi, et le 30 pour les foils du commerce (bouton « Ailes du commerce », les L restant affichés par défaut tant que la CAO n'est pas reprise ; crochets de test `__setT`, `__cam`) : ses cotes sont recopiées à la main, à reprendre après chaque évolution du modèle. Pour la contrôler sans navigateur piloté : capture avec Chrome en mode headless, l'ancre `#capture` masque l'interface.
 - Langue du projet : français. Messages de commit en français.
 
 ## Identité graphique et site
