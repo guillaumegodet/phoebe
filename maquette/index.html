@@ -112,6 +112,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="o-canopy" aria-pressed="true">Capote</button>
     <button id="o-nap" aria-pressed="false">Sieste</button>
     <button id="o-kid" aria-pressed="false">Enfant</button>
+    <button id="o-tfoil" aria-pressed="false">Ailes du commerce</button>
     <button id="o-sheet" aria-pressed="false">Fiche</button>
   </div>
 </div>
@@ -187,6 +188,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <li>Deux foils avant en L pivotent sur le plat-bord. Repliés, ils se rejoignent au-dessus du pilote et servent d'arceau de toit.</li>
     <li>Un foil arrière en T, relevable comme un safran, porte le moteur et sert de gouvernail. Relevé, il fait mât de signalisation.</li>
     <li>Relevage depuis le siège : chaque foil porte un secteur à gorge sur lequel s'enroule un bout, repris par un taquet sur le plat-bord. Un sandow compense le poids des foils avant ; un palan à six brins démultiplie l'effort pour le foil arrière et son moteur.</li>
+  </ul>
+  <h3>Option ailes du commerce (bouton « Ailes du commerce »)</h3>
+  <ul>
+    <li>À l'avant, deux mâts en aluminium et deux ailes de wingfoil de 1 500 cm² et 73 cm d'envergure (type Levitaz Shaka M ou Tribord), sans stabilisateur, à la place des L. À l'arrière, un foil Tribord : mât alu, fuselage et aile d'environ 700 cm², le moteur serré sur le mât.</li>
+    <li>Décollage estimé vers 12 à 14 km/h au lieu de 20 à 23, environ 1 kW à 18 km/h au lieu de 2 à 2,5 kW vers 23 km/h. Calcul à l'estime, 170 kg.</li>
+    <li>Sur route, chaque mât pivote de 90° sur son axe avant d'être relevé : l'aile se range dans l'axe de la coque et la largeur reste sous 1 m. Il faut pour cela un fuselage court (environ 30 cm) : celui du commerce, de 60 à 70 cm, dépasserait.</li>
+    <li>Ailes en T immergées : la hauteur de vol et le roulis ne se règlent pas seuls. Il faut un palpeur de surface ou une régulation, non représentés.</li>
   </ul>
   <h3>Éclairage et batterie</h3>
   <ul>
@@ -502,21 +510,39 @@ const fronts=[-1,1].map(s=>{
   const RC=0.12,lp=[V(0,-0.008,E),V(0,-0.25,E),V(0,-0.5,E),V(0,-(DEPTH-RC),E)];
   for(let k=1;k<=5;k++){const a=k/5*Math.PI/2;lp.push(V(0,-(DEPTH-RC)-RC*Math.sin(a),E+s*RC*(1-Math.cos(a))));}
   lp.push(V(0,-DEPTH,E+s*0.25),V(0,-DEPTH,E+s*0.37));
+  const Lg=new THREE.Group();g.add(Lg);   // foil en L actuel
   const foilL=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lp,false,'centripetal'),60,0.009,10,false),M.carbon);
-  foilL.scale.x=0.075/0.009;foilL.castShadow=true;g.add(foilL);
+  foilL.scale.x=0.075/0.009;foilL.castShadow=true;Lg.add(foilL);
   const tn=new THREE.Mesh(new THREE.BoxGeometry(0.019,0.026,0.039),M.alu);tn.position.set(0,-0.152,s*0.0305);g.add(tn);   // tenon qui entre dans le sabot
-  const tip=new THREE.Mesh(new THREE.SphereGeometry(0.012,8,6),M.accent);tip.position.set(0,-DEPTH,s*0.37+E);g.add(tip);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(0.012,8,6),M.accent);tip.position.set(0,-DEPTH,s*0.37+E);Lg.add(tip);
+  // option : mât et aile avant du commerce (type Levitaz Shaka M 1500 : 1 500 cm², 73 cm d'envergure), sans stabilisateur.
+  // Fuselage court (30 cm, aile au pied du mât) : le mât pivote de 90° sur son axe avant d'être relevé, l'aile se range
+  // alors dans l'axe de la coque et la largeur sur route reste à 1 m. Un fuselage du commerce de 60 à 70 cm dépasserait.
+  const Tg=new THREE.Group();Tg.position.z=E;Tg.visible=false;g.add(Tg);
+  const tw=new THREE.Group();Tg.add(tw);
+  const plt=new THREE.Mesh(new THREE.BoxGeometry(0.19,0.012,0.11),M.alu);plt.position.y=-0.03;tw.add(plt);   // platine de mât standard
+  const tm=new THREE.Mesh(airfoil(0.13,0.13,DEPTH-0.04),M.alu);tm.rotation.x=Math.PI/2;tm.position.y=-0.036;tm.castShadow=true;tw.add(tm);
+  tw.add(cyl(V(-0.08,-DEPTH,0),V(0.2,-DEPTH,0),0.021,M.alu,12));   // fuselage court
+  const tnose=new THREE.Mesh(new THREE.SphereGeometry(0.021,10,8),M.alu);tnose.position.set(0.2,-DEPTH,0);tw.add(tnose);
+  const tws=new THREE.Mesh(airfoil(0.21,0.12,0.73),M.carbon);tws.position.set(0.11,-DEPTH-0.012,-0.365);tws.castShadow=true;tw.add(tws);
+  [-0.365,0.365].forEach(z=>{const t=new THREE.Mesh(new THREE.SphereGeometry(0.011,8,6),M.accent);t.position.set(0.11,-DEPTH-0.012,z);tw.add(t);});
   const hinge=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.2,10),M.alu);hinge.rotation.z=Math.PI/2;g.add(hinge);
   const sec=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.008,28),M.alu);sec.rotation.z=Math.PI/2;sec.position.x=0.027;g.add(sec);   // secteur de relevage
-  craft.add(g);return {g,s,E};
+  craft.add(g);return {g,s,E,Lg,Tg,tw};
 });
 const rear=new THREE.Group();rear.position.set(-1.335,0.5,0);craft.add(rear);
 const steerG=new THREE.Group();rear.add(steerG);   // le mât entier pivote : gouvernail et poussée orientée
 const PY=-DEPTH+0.08;
+const rearL=new THREE.Group(),rearT=new THREE.Group();   // foil arrière actuel / option foil Tribord
 (function(){
-  const mast=new THREE.Mesh(airfoil(0.11,0.14,DEPTH+0.02),M.carbon);mast.rotation.x=Math.PI/2;mast.castShadow=true;steerG.add(mast);
-  const wing=new THREE.Mesh(airfoil(0.11,0.11,0.6),M.carbon);wing.position.set(0,-DEPTH-0.02,-0.3);wing.castShadow=true;steerG.add(wing);
-  const pod=new THREE.Mesh(new THREE.CylinderGeometry(0.046,0.03,0.27,14),M.alu);
+  steerG.add(rearL,rearT);rearT.visible=false;
+  const mast=new THREE.Mesh(airfoil(0.11,0.14,DEPTH+0.02),M.carbon);mast.rotation.x=Math.PI/2;mast.castShadow=true;rearL.add(mast);
+  const wing=new THREE.Mesh(airfoil(0.11,0.11,0.6),M.carbon);wing.position.set(0,-DEPTH-0.02,-0.3);wing.castShadow=true;rearL.add(wing);
+  // option : foil Tribord (mât alu, fuselage, petite aile de 700 cm² environ), le moteur serré sur le mât
+  const tm=new THREE.Mesh(airfoil(0.13,0.13,DEPTH+0.02),M.alu);tm.rotation.x=Math.PI/2;tm.castShadow=true;rearT.add(tm);
+  rearT.add(cyl(V(-0.08,-DEPTH-0.02,0),V(0.3,-DEPTH-0.02,0),0.02,M.alu,12));   // fuselage, stabilisateur retiré (il toucherait la tuyère)
+  const tn=new THREE.Mesh(new THREE.SphereGeometry(0.02,10,8),M.alu);tn.position.set(0.3,-DEPTH-0.02,0);rearT.add(tn);
+  const tw=new THREE.Mesh(airfoil(0.12,0.12,0.6),M.carbon);tw.position.set(0.2,-DEPTH-0.03,-0.3);tw.castShadow=true;rearT.add(tw);  const pod=new THREE.Mesh(new THREE.CylinderGeometry(0.046,0.03,0.27,14),M.alu);
   pod.rotation.z=Math.PI/2;pod.position.set(-0.03,PY,0);steerG.add(pod);
   const nose=new THREE.Mesh(new THREE.SphereGeometry(0.046,14,10),M.alu);nose.position.set(0.105,PY,0);steerG.add(nose);
   const duct=new THREE.Mesh(new THREE.CylinderGeometry(0.097,0.09,0.085,24,1,true),new THREE.MeshStandardMaterial({color:0x17191d,roughness:0.35,metalness:0.4,side:THREE.DoubleSide}));
@@ -563,9 +589,25 @@ fronts.forEach(f=>{
   const wc=new THREE.Mesh(airfoil(0.135,0.17,0.62),coverM);wc.position.set(0,-DEPTH-0.02,-0.31);wc.castShadow=true;steerG.add(wc);covR.push(wc);
   [-0.22,0.22].forEach(z=>{const wb=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.03,0.035),bandM);wb.position.set(0,-DEPTH-0.02,z);steerG.add(wb);covR.push(wb);});
 })();
+// housses de l'option ailes du commerce
+const covT=[],covRT=[];
+fronts.forEach(f=>{
+  const sl=new THREE.Mesh(airfoil(0.15,0.22,DEPTH-0.14),coverM);sl.rotation.x=Math.PI/2;sl.position.y=-0.07;sl.castShadow=true;f.tw.add(sl);covT.push(sl);
+  [-0.3,-0.6].forEach(y=>{const b=new THREE.Mesh(new THREE.BoxGeometry(0.155,0.035,0.036),bandM);b.position.y=y;f.tw.add(b);covT.push(b);});
+  const wc=new THREE.Mesh(airfoil(0.25,0.17,0.77),coverM);wc.position.set(0.11,-DEPTH-0.012,-0.385);wc.castShadow=true;f.tw.add(wc);covT.push(wc);
+});
+(function(){
+  const sl=new THREE.Mesh(airfoil(0.15,0.22,DEPTH-0.25),coverM);sl.rotation.x=Math.PI/2;sl.position.y=-0.08;sl.castShadow=true;rearT.add(sl);covRT.push(sl);
+  const wc=new THREE.Mesh(airfoil(0.15,0.17,0.62),coverM);wc.position.set(0.2,-DEPTH-0.03,-0.31);wc.castShadow=true;rearT.add(wc);covRT.push(wc);
+})();
+let tOn=false;
+function setTFoils(on){
+  tOn=on;fronts.forEach(f=>{f.Lg.visible=!on;f.Tg.visible=on;});rearL.visible=!on;rearT.visible=on;
+}
 function showCovers(stow,rstow){
   const f=stow>0.97,r=rstow>0.97;
-  covF.forEach(o=>{o.visible=f;});covFW.forEach(o=>{o.visible=f&&variant==='proto';});covR.forEach(o=>{o.visible=r;});
+  covF.forEach(o=>{o.visible=f&&!tOn;});covFW.forEach(o=>{o.visible=f&&!tOn&&variant==='proto';});covR.forEach(o=>{o.visible=r&&!tOn;});
+  covT.forEach(o=>{o.visible=f&&tOn;});covRT.forEach(o=>{o.visible=r&&tOn;});
 }
 // câbles de direction leviers -> palonnier, câble batterie -> moteur, gâchette, coupe-circuit
 [-1,1].forEach(s=>{
@@ -862,7 +904,8 @@ let mode='route',filmT0=0,manual=false;
 const cur={wheels:0,stow:1,rstow:1,y:0,water:0,spin:0};
 const stateEl=document.getElementById('state');
 function setMode(m){
-  mode=m;stateEl.innerHTML=((variant==='serie'&&MODES[m].txtS)||MODES[m].txt)+(childOn?(m==='foil'?' Siège enfant retiré : on vole seul.':m==='film'?'':' Siège enfant en place.'):'');filmT0=performance.now();
+  mode=m;stateEl.innerHTML=((variant==='serie'&&MODES[m].txtS)||MODES[m].txt)+(childOn?(m==='foil'?' Siège enfant retiré : on vole seul.':m==='film'?'':' Siège enfant en place.'):'')
+    +(typeof tOn!=='undefined'&&tOn&&m!=='film'?(m==='foil'?' <b>Option ailes du commerce</b> : deux ailes de 1 500 cm² et foil Tribord, décollage ≈ 12 à 14 km/h, ≈ 1 kW à 18 km/h ; hauteur à régler par un palpeur.':m==='route'?' <b>Option ailes du commerce</b> : mâts pivotés de 90°, ailes rangées dans l\'axe.':' <b>Option ailes du commerce.</b>'):'');filmT0=performance.now();
   ['route','float','foil','film'].forEach(k=>document.getElementById('m-'+k).setAttribute('aria-pressed',String(k===m)));
 }
 ['route','float','foil','film'].forEach(k=>document.getElementById('m-'+k).addEventListener('click',()=>setMode(k)));
@@ -881,6 +924,7 @@ toggle('o-rider',on=>{rider.visible=on;});
 toggle('o-canopy',on=>{canopyOn=on;});
 toggle('o-nap',on=>{napOn=on;});
 toggle('o-kid',on=>{childOn=on;setMode(mode);});
+toggle('o-tfoil',on=>{setTFoils(on);setMode(mode);});
 const sheet=document.getElementById('sheet'),dock=document.getElementById('dock'),bSheet=document.getElementById('o-sheet');
 function showSheet(on){sheet.hidden=!on;dock.style.visibility=on?'hidden':'visible';bSheet.setAttribute('aria-pressed',String(on));}
 bSheet.addEventListener('click',()=>showSheet(true));
@@ -918,7 +962,9 @@ const FILM_LEN=21,capLabel=document.getElementById('caplabel');
 function pose(wheels,stow,rstow){
   arms.forEach(a=>{a.rotation.z=-Math.PI/2*wheels;});   // relevage des bras : 90°
   fork.rotation.z=1.75*wheels;
-  fronts.forEach(f=>{f.g.rotation.x=-f.s*Math.PI*stow;});
+  // option ailes du commerce : le mât pivote de 90° sur son axe pendant le premier tiers du relevage
+  const tw=Math.min(1,stow*3);
+  fronts.forEach(f=>{f.g.rotation.x=-f.s*Math.PI*(tOn?Math.max(0,(stow-0.2)/0.8):stow);f.tw.rotation.y=-f.s*Math.PI/2*(tOn?tw:0);});
   rear.rotation.z=-Math.PI*rstow;
   showCanopy(stow,rstow);showCovers(stow,rstow);showKid(stow);
   flag.rotation.y=Math.sin(performance.now()*0.004)*0.25;
@@ -982,7 +1028,7 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 window.__film=t=>{manual=true;applyFilm(t);renderer.render(scene,camera);};
-window.__setMode=setMode;
+window.__cam=(th,ph,r)=>{orb.auto=false;orb.th=th;orb.ph=ph;if(r)orb.r=r;};window.__setMode=setMode;window.__setT=on=>{setTFoils(on);document.getElementById("o-tfoil").setAttribute("aria-pressed",String(on));setMode(mode);};
 })();
 </script>
 </body>
