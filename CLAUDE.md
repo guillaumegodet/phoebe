@@ -18,6 +18,7 @@ Intentions de départ : carrosserie low-tech, très légère mais solide ; passa
 - Roues arrière derrière l'arbre transversal (17 novembre 2026), pour charger la roue avant : voir « Devis de masses ».
 - Batterie de 2 kWh, à l'avant du cockpit (18 novembre 2026), en deux caissons de part et d'autre de l'étrave.
 - Foils du commerce pour le prototype (30 novembre 2026), pour voler à plus basse vitesse : deux foils Tribord WNG500 à aile de 1 200 cm² à l'avant, un foil Tribord WNG500 de 1 900 cm² à l'arrière. Voir « Foils du commerce pour le prototype ». La CAO n'est pas encore reprise.
+- Prototype simplifié d'abord (30 novembre 2026) : foils avant vissés par leur platine sur une console fixe, sans charnière, pivot, sabot ni relevage ; roues relevables gardées. Voir « Prototype simplifié ».
 - Moteur immergé (30 novembre 2026) : un Flipsky 65161 rapporté sur le mât du foil arrière par une bride, variateur au sec dans la coque. Pas de mât vendu déjà motorisé : voir « Foils du commerce pour le prototype ».
 - Le projet ne se présente pas comme dérivé d'un autre véhicule : aucune référence à un projet d'origine, ni dans le dépôt ni sur le site.
 - Une seule machine électrique sur l'arbre transversal, au sec (17 novembre 2026) : moteur d'assistance sur route, génératrice sur l'eau. Elle remplace le moteur de pédalier, abandonné. Pas de moteurs-roues.
@@ -205,6 +206,18 @@ Objectif de Guillaume : voler à plus basse vitesse, avec du matériel du commer
 - **Autres ailes regardées** : Levitaz Shaka M (1 500 cm², 73 cm), Slingshot One-Lock 1250 (817 mm, 1,36 kg), Duotone Spirit Surf 1250 (743 mm), Gong X-Over V3 1100 (840 mm), Sroka Classique 2000 (1,09 m). Mât Gong alu V3 de 70 cm à 69 €, si la profondeur de 0,98 m gêne.
 - **Écarté** : des foils en V perçant la surface à l'avant (45°, corde de 200 mm) se règlent seuls et décollent vers 13 à 15 km/h, mais ne sont pas du commerce, élargissent à 2,3 m et mettent environ 1 kN·m sur la charnière.
 
+## Prototype simplifié (demande de Guillaume, 30 novembre 2026)
+
+Une première version à construire, sans les mécanismes qui faciliteront plus tard le passage de la route à l'eau. Idée de Guillaume : ne pas faire pivoter les foils, les visser par leur platine. Elle s'affiche dans la maquette par le bouton « Prototype simplifié » (qui active aussi les ailes du commerce). **Rien n'est dessiné dans la CAO**, et rien n'est calculé.
+
+- **Foils avant** : la platine de chaque mât Tribord se visse par ses quatre vis M8 sur une console fixe en aluminium, à la place de la charnière, sur le couple porteur avant. L'aile reste en travers. Mât de 80 cm sans tronçon intermédiaire : l'aile est à 0,82 m sous la console.
+- **Retiré, reporté à plus tard** : charnières, pivot des mâts (point dur 19), sabots et leurs tirants, secteurs, bouts, sandows et palan de relevage, goupilles à ressort des foils et leurs tirettes, housses. Pas de capote non plus, puisque les foils repliés ne font plus arceau.
+- **Gardé** : les roues relevables (bras arrière à 90°, console avant) avec leurs goupilles, pour flotter et décoller sans traîner dans l'eau ; la tête de safran orientable pour la direction, relevable à la main sans palan (choix de Claude, à confirmer : avec le moteur, le foil arrière pèse environ 8 kg) ; la transmission, la machine d'arbre, la batterie.
+- **Sur route** : foils avant démontés, à transporter à part ; largeur de 1,00 m. Le foil arrière relevé garde son aile de 1,07 m, sauf à la dévisser.
+- **Mise à l'eau** : les ailes descendent à environ 0,65 m sous la flottaison, il faut donc monter les foils avant à flot, depuis un ponton ou avec de l'eau à la taille. Prévoir une console ouverte vers l'extérieur, où la platine se glisse et repose avant le serrage. C'est le prix de la simplification.
+- **Structure, à calculer** : la portance passe dans l'axe du mât, à 13 cm du flanc, soit de l'ordre de 90 N·m sur la console à une fois la charge. Sans sabot, les efforts latéraux du mât (0,8 m de bras de levier) passent par la console : une jambe de force vers le flanc est dessinée dans la maquette. La ferrure porteuse avant reste nécessaire pour passer le moment d'un flanc à l'autre.
+- **Ce que ce prototype permet de valider** : la flottaison, le décollage, la stabilité, la puissance, la régulation de hauteur, le pédalier électrique. Pas le passage de la route à l'eau.
+
 ## Propriété intellectuelle
 
 - Le dépôt GitHub et le site sont **publics** depuis novembre 2026. En droit européen des brevets, ce qui a été rendu public ne peut plus être breveté (pas de délai de grâce) : ne rien publier de nouveau qui pourrait l'être avant d'avoir vu un conseil en propriété industrielle.
@@ -235,6 +248,7 @@ Objectif de Guillaume : voler à plus basse vitesse, avec du matériel du commer
 
 ## Ce qui reste à faire
 
+- **Prototype simplifié** : dessiner dans la CAO la console fixe des foils avant et sa jambe de force, les calculer, et en tirer un devis de masses sans les pièces de relevage.
 - **Foils du commerce** : mesurer les cotes manquantes sur un foil réel, puis reprendre la CAO (mâts, ailes, pivot sous le sabot, tête de safran), le devis de masses, la ferrure avant et le relevage.
 - **Batterie de 2 kWh** : dessiner ses caissons étanches, leurs sangles et le câble de puissance ; choisir le pack réel et vérifier son encombrement.
 - **Ferrure porteuse avant** : passer à 8 mm (marge de 1,3 seulement à trois fois la charge avec 80 % du poids sur les foils avant).
@@ -263,7 +277,7 @@ Objectif de Guillaume : voler à plus basse vitesse, avec du matériel du commer
 - Sur le poste Windows de Guillaume, Python n'est pas dans le PATH : l'environnement est dans `.venv` (créé avec `uv venv --python 3.12`), à lancer par `.venv/Scripts/python.exe`. Préfixer par `PYTHONIOENCODING=utf-8` pour l'affichage des accents.
 - Les tubes souples (gaines, fourreau de chaîne) sont des balayages le long d'une liste de points de passage. Ils montrent un cheminement, pas une longueur de câble.
 - Les cotes des pièces du commerce (paliers UCP205, platine de mât 165 × 90, moyeu de 110 mm) sont notées de mémoire : les vérifier sur les fiches des fournisseurs avant de découper.
-- `maquette/index.html` : maquette 3D de communication (three.js, un seul fichier). Elle sert à montrer le concept, pas à coter. Réalignée sur la CAO le 16 novembre 2026 (largeur, foils, fourche, pédalier, chaîne, leviers, câbles, pilote de 1,85 m), puis le 17 pour le moyeu à vitesses, la machine d'arbre, les sabots et les foils à coude arrondi, et le 30 pour les foils du commerce (bouton « Ailes du commerce », les L restant affichés par défaut tant que la CAO n'est pas reprise ; crochets de test `__setT`, `__cam`) : ses cotes sont recopiées à la main, à reprendre après chaque évolution du modèle. Pour la contrôler sans navigateur piloté : capture avec Chrome en mode headless, l'ancre `#capture` masque l'interface.
+- `maquette/index.html` : maquette 3D de communication (three.js, un seul fichier). Elle sert à montrer le concept, pas à coter. Réalignée sur la CAO le 16 novembre 2026 (largeur, foils, fourche, pédalier, chaîne, leviers, câbles, pilote de 1,85 m), puis le 17 pour le moyeu à vitesses, la machine d'arbre, les sabots et les foils à coude arrondi, et le 30 pour les foils du commerce (bouton « Ailes du commerce », les L restant affichés par défaut tant que la CAO n'est pas reprise ; crochets de test `__setT`, `__setS`, `__cam`), avec un bouton « Prototype simplifié » qui masque charnières, sabots, relevage et capote : ses cotes sont recopiées à la main, à reprendre après chaque évolution du modèle. Pour la contrôler sans navigateur piloté : capture avec Chrome en mode headless, l'ancre `#capture` masque l'interface.
 - Langue du projet : français. Messages de commit en français.
 
 ## Identité graphique et site

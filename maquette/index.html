@@ -113,6 +113,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="o-nap" aria-pressed="false">Sieste</button>
     <button id="o-kid" aria-pressed="false">Enfant</button>
     <button id="o-tfoil" aria-pressed="false">Ailes du commerce</button>
+    <button id="o-simple" aria-pressed="false">Prototype simplifié</button>
     <button id="o-sheet" aria-pressed="false">Fiche</button>
   </div>
 </div>
@@ -195,6 +196,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <li>Décollage estimé vers 13 km/h au lieu de 23, et 0,9 à 1,3 kW entre 15 et 18 km/h au lieu de 1,3 à 2,4 kW vers 23 km/h. Calcul à l'estime, à confirmer par essai.</li>
     <li>Sur route, chaque mât avant pivote de 90° avant d'être relevé : l'aile se range dans l'axe de la coque. L'aile arrière, relevée, fait 1,07 m de large.</li>
     <li>Ailes immergées : la hauteur de vol et le roulis ne se règlent pas seuls. Le réglage n'est ni conçu ni représenté.</li>
+  </ul>
+  <h3>Prototype simplifié (bouton « Prototype simplifié »)</h3>
+  <ul>
+    <li>Une première version à construire, sans les mécanismes qui faciliteront plus tard le passage de la route à l'eau. Les foils avant ne se replient pas : la platine de chaque mât se visse sur une console fixe, par quatre vis.</li>
+    <li>Sur route, les foils avant sont démontés et le foil arrière est relevé à la main. On les monte à flot, depuis un ponton. Pas de capote, puisque les foils repliés ne font plus arceau.</li>
+    <li>Les roues se relèvent toujours, pour flotter et décoller sans traîner dans l'eau.</li>
+    <li>Reportés à plus tard : charnières, pivot des mâts, sabots de verrouillage, relevage des foils depuis le siège, housses.</li>
   </ul>
   <h3>Éclairage et batterie</h3>
   <ul>
@@ -280,6 +288,8 @@ const M={
 };
 
 const P=[],S=[],skinMeshes=[],guards=[];let variant='proto',pvMat=null,childOn=false;
+// prototype simplifié : les pièces de charnière, de sabot et de relevage des foils qu'il n'a pas
+const simpleHide=[],sH=m=>{simpleHide.push(m);return m;};let simpleOn=false;
 
 /* ---------- helpers ---------- */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -396,8 +406,8 @@ const structM=new THREE.MeshStandardMaterial({color:0x8a5a30,roughness:0.75,side
   // paliers de l'arbre arrière, sabots de verrouillage des foils
   [-1,1].forEach(s=>{
     const bo=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.05,14),M.alu);bo.rotation.x=Math.PI/2;bo.position.set(-0.5715,0.36,s*0.265);craft.add(bo);
-    const sb=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.05,0.115),M.alu);sb.position.set(0.1,0.335,s*0.4215);craft.add(sb);   // console et chape du sabot
-    craft.add(cyl(V(0.07,0.335,s*0.465),V(0.13,0.335,s*0.465),0.005,M.tyre,8));                                               // sa goupille
+    const sb=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.05,0.115),M.alu);sb.position.set(0.1,0.335,s*0.4215);craft.add(sH(sb));   // console et chape du sabot
+    craft.add(sH(cyl(V(0.07,0.335,s*0.465),V(0.13,0.335,s*0.465),0.005,M.tyre,8)));                                               // sa goupille
   });
 })();
 function plank(a,b,w,mat){
@@ -513,7 +523,7 @@ const fronts=[-1,1].map(s=>{
   const Lg=new THREE.Group();g.add(Lg);   // foil en L actuel
   const foilL=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lp,false,'centripetal'),60,0.009,10,false),M.carbon);
   foilL.scale.x=0.075/0.009;foilL.castShadow=true;Lg.add(foilL);
-  const tn=new THREE.Mesh(new THREE.BoxGeometry(0.019,0.026,0.039),M.alu);tn.position.set(0,-0.152,s*0.0305);g.add(tn);   // tenon qui entre dans le sabot
+  const tn=new THREE.Mesh(new THREE.BoxGeometry(0.019,0.026,0.039),M.alu);tn.position.set(0,-0.152,s*0.0305);g.add(sH(tn));   // tenon qui entre dans le sabot
   const tip=new THREE.Mesh(new THREE.SphereGeometry(0.012,8,6),M.accent);tip.position.set(0,-DEPTH,s*0.37+E);Lg.add(tip);
   // option : foil avant du commerce (Tribord WNG500 : mât alu de 80 cm, aile de 1 200 cm², 870 mm d'envergure, corde de 171 mm),
   // fuselage scié derrière le mât, sans stabilisateur. Un tronçon fixe de 17 cm garde le tenon du sabot ; dessous, un plateau
@@ -529,9 +539,19 @@ const fronts=[-1,1].map(s=>{
   const tnose=new THREE.Mesh(new THREE.SphereGeometry(0.018,10,8),M.alu);tnose.position.set(WX+0.1,-DT,0);tw.add(tnose);
   const tws=new THREE.Mesh(airfoil(0.171,0.12,0.87),M.carbon);tws.position.set(WX,-DT-0.012,-0.435);tws.castShadow=true;tw.add(tws);
   [-0.435,0.435].forEach(z=>{const t=new THREE.Mesh(new THREE.SphereGeometry(0.011,8,6),M.accent);t.position.set(WX,-DT-0.012,z);tw.add(t);});
-  const hinge=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.2,10),M.alu);hinge.rotation.z=Math.PI/2;g.add(hinge);
-  const sec=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.008,28),M.alu);sec.rotation.z=Math.PI/2;sec.position.x=0.027;g.add(sec);   // secteur de relevage
-  craft.add(g);return {g,s,E,Lg,Tg,tw,DT,ST,WX};
+  const hinge=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.2,10),M.alu);hinge.rotation.z=Math.PI/2;g.add(sH(hinge));
+  const sec=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.008,28),M.alu);sec.rotation.z=Math.PI/2;sec.position.x=0.027;g.add(sH(sec));   // secteur de relevage
+  // prototype simplifié : la platine du mât est vissée sur une console fixe, sans charnière, pivot ni sabot ; l'aile reste en travers
+  const Sg=new THREE.Group();Sg.position.z=E;Sg.visible=false;g.add(Sg);
+  const cs=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.012,0.2),M.alu);cs.position.set(0,0.006,-s*0.04);cs.castShadow=true;Sg.add(cs);   // console fixe
+  Sg.add(cyl(V(0,-0.006,0),V(0,-0.15,-s*0.075),0.01,M.alu,8));   // jambe de force vers le flanc
+  const sp=new THREE.Mesh(new THREE.BoxGeometry(0.19,0.012,0.11),M.alu);sp.position.y=-0.006;Sg.add(sp);   // platine du mât
+  [-0.0815,0.0815].forEach(x=>[-0.045,0.045].forEach(z=>Sg.add(cyl(V(x,0.012,z),V(x,0.022,z),0.007,M.tyre,6))));   // quatre vis M8
+  const sm=new THREE.Mesh(airfoil(0.12,0.14,0.80),M.alu);sm.rotation.x=Math.PI/2;sm.position.y=-0.012;sm.castShadow=true;Sg.add(sm);
+  Sg.add(cyl(V(-0.06,-0.81,0),V(WX+0.1,-0.81,0),0.018,M.alu,12));
+  const sn=new THREE.Mesh(new THREE.SphereGeometry(0.018,10,8),M.alu);sn.position.set(WX+0.1,-0.81,0);Sg.add(sn);
+  const sw=new THREE.Mesh(airfoil(0.171,0.12,0.87),M.carbon);sw.position.set(WX,-0.822,-0.435);sw.castShadow=true;Sg.add(sw);
+  craft.add(g);return {g,s,E,Lg,Tg,tw,DT,ST,WX,Sg};
 });
 const rear=new THREE.Group();rear.position.set(-1.335,0.5,0);craft.add(rear);
 const steerG=new THREE.Group();rear.add(steerG);   // le mât entier pivote : gouvernail et poussée orientée
@@ -566,6 +586,7 @@ const prop=new THREE.Group();prop.position.set(-0.18,PY,0);steerG.add(prop);
   b.rotation.x=i*Math.PI/2;b.rotation.order='XYZ';prop.add(b);
 });
 // relevage des foils : un secteur à gorge sur chaque foil, un bout jusqu'à un taquet sur le plat-bord (tracé du modèle CAO)
+const nRel=craft.children.length;
 const boutM=new THREE.MeshStandardMaterial({color:0xd9622b,roughness:0.8});
 [-1,1].forEach(s=>{
   craft.add(tube([V(0.127,0.5,s*0.372),V(0.127,0.498,s*0.318),V(0.127,0.498,s*0.262),V(0.103,0.49,s*0.255),V(0.04,0.484,s*0.27),V(-0.05,0.473,s*0.322),V(-0.12,0.469,s*0.361)],0.003,boutM));
@@ -573,13 +594,14 @@ const boutM=new THREE.MeshStandardMaterial({color:0xd9622b,roughness:0.8});
   craft.add(cyl(V(0.139,0.487,s*0.3),V(0.139,0.3,s*0.3),0.004,M.tyre,6));   // sandow de rappel, ancré en bas de la joue
 });
 (function(){
-  const sec=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.008,28),M.alu);sec.rotation.x=Math.PI/2;sec.position.set(0,0,-0.024);steerG.add(sec);   // secteur du foil arrière
+  const sec=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.008,28),M.alu);sec.rotation.x=Math.PI/2;sec.position.set(0,0,-0.024);steerG.add(sH(sec));   // secteur du foil arrière
   craft.add(tube([V(-1.3,0.505,-0.024),V(-1.293,0.571,-0.036),V(-1.2,0.554,-0.07),V(-1.09,0.538,-0.15),V(-0.975,0.522,-0.2),V(-0.87,0.515,-0.225),
     V(-0.8,0.518,-0.24),V(-0.73,0.518,-0.285),V(-0.625,0.524,-0.304)],0.003,boutM));
   craft.add(cyl(V(-0.612,0.523,-0.304),V(-0.33,0.493,-0.328),0.011,M.tyre,8));   // palan à six brins
   craft.add(tube([V(-0.326,0.493,-0.328),V(-0.27,0.48,-0.347),V(-0.2,0.47,-0.361)],0.003,boutM));
   const tq=new THREE.Mesh(new THREE.BoxGeometry(0.036,0.008,0.016),M.alu);tq.position.set(-0.2,0.464,-0.361);craft.add(tq);
 })();
+simpleHide.push(...craft.children.slice(nRel));
 // housses de foils pour le mode route
 const coverM=new THREE.MeshStandardMaterial({color:0xd9622b,roughness:0.92});
 const bandM=new THREE.MeshStandardMaterial({color:0xeef2f3,emissive:0xcfd6d8,emissiveIntensity:0.5,roughness:0.4});
@@ -608,13 +630,18 @@ fronts.forEach(f=>{
   const wc=new THREE.Mesh(airfoil(0.25,0.17,1.11),coverM);wc.position.set(0.22,-DEPTH-0.082,-0.555);wc.castShadow=true;rearT.add(wc);covRT.push(wc);
 })();
 let tOn=false;
+function applySimple(){simpleHide.forEach(o=>{o.visible=!simpleOn&&(variant!=='serie'||!P.includes(o));});}
+function setSimple(on){
+  simpleOn=on;if(on){setTFoils(true);document.getElementById('o-tfoil').setAttribute('aria-pressed','true');}
+  applySimple();
+}
 function setTFoils(on){
   tOn=on;fronts.forEach(f=>{f.Lg.visible=!on;f.Tg.visible=on;});rearL.visible=!on;rearT.visible=on;
 }
 function showCovers(stow,rstow){
   const f=stow>0.97,r=rstow>0.97;
   covF.forEach(o=>{o.visible=f&&!tOn;});covFW.forEach(o=>{o.visible=f&&!tOn&&variant==='proto';});covR.forEach(o=>{o.visible=r&&!tOn;});
-  covT.forEach(o=>{o.visible=f&&tOn;});covRT.forEach(o=>{o.visible=r&&tOn;});
+  covT.forEach(o=>{o.visible=f&&tOn&&!simpleOn;});covRT.forEach(o=>{o.visible=r&&tOn;});
 }
 // câbles de direction leviers -> palonnier, câble batterie -> moteur, gâchette, coupe-circuit
 [-1,1].forEach(s=>{
@@ -638,15 +665,17 @@ addP(tube([V(-0.795,0.3,0),V(-1.0,0.33,0),V(-1.26,0.44,0),V(-1.32,0.5,0)],0.005,
 // goupilles commandées depuis le siège : pistons à ressort, témoins, gaines et tirettes (tracé du modèle CAO, 18 novembre 2026)
 (function(){
   const C=(x,y,z)=>V(x/1000,z/1000,-y/1000);   // repère de la CAO (mm) vers celui de la maquette
-  const temM=new THREE.MeshStandardMaterial({color:0xd9622b,roughness:0.5});
+  const temM=new THREE.MeshStandardMaterial({color:0xd9622b,roughness:0.5});let nG=0;
   const piston=(a,b,t,grp)=>{const g=grp||craft;g.add(cyl(a,b,0.011,M.alu,12));g.add(cyl(t,t.clone().add(V(0,0.013,0)),0.0025,temM,6));};
   const tirette=(s,x)=>{const y=s*(285);const b=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.012,0.018),M.alu);b.position.copy(C(x,y,359));craft.add(b);craft.add(cyl(C(x,y,365.0),C(x,y,387.0),0.003,M.alu,6));craft.add(cyl(C(x-18,y,392.0),C(x+18,y,392.0),0.006,temM,8));};
+  nG=craft.children.length;
   piston(C(76.0,465.0,335.0),C(34.0,465.0,335.0),C(55.0,465.0,345.0));
-  addP(tube([C(34,465,335),C(4,455,370),C(-20,425,440),C(-35,390,482),C(-45,340,480),C(-60,300,440),C(-80,280,412),C(-260,280,405),C(-300,290,398),C(-310,297,388),C(-327,297,372),C(-335,285,359)],0.003,M.tyre));  tirette(1,-350.0);
+  addP(tube([C(34,465,335),C(4,455,370),C(-20,425,440),C(-35,390,482),C(-45,340,480),C(-60,300,440),C(-80,280,412),C(-260,280,405),C(-300,290,398),C(-310,297,388),C(-327,297,372),C(-335,285,359)],0.003,M.tyre));  tirette(1,-350.0);simpleHide.push(...craft.children.slice(nG));
   piston(C(-571.5,361.0,490.0),C(-571.5,319.0,490.0),C(-571.5,339.0,500.0));
   addP(tube([C(-572,319,490),C(-560,300,470),C(-520,290,445),C(-470,300,410),C(-440,300,386),C(-411,300,378),C(-400,285,359)],0.003,M.tyre));  tirette(1,-385.0);
+  nG=craft.children.length;
   piston(C(76.0,-465.0,335.0),C(34.0,-465.0,335.0),C(55.0,-465.0,345.0));
-  addP(tube([C(34,-465,335),C(4,-455,370),C(-20,-425,440),C(-35,-390,482),C(-45,-340,480),C(-60,-300,440),C(-80,-280,412),C(-260,-280,405),C(-300,-290,398),C(-310,-297,388),C(-327,-297,372),C(-335,-285,359)],0.003,M.tyre));  tirette(-1,-350.0);
+  addP(tube([C(34,-465,335),C(4,-455,370),C(-20,-425,440),C(-35,-390,482),C(-45,-340,480),C(-60,-300,440),C(-80,-280,412),C(-260,-280,405),C(-300,-290,398),C(-310,-297,388),C(-327,-297,372),C(-335,-285,359)],0.003,M.tyre));  tirette(-1,-350.0);simpleHide.push(...craft.children.slice(nG));
   piston(C(-571.5,-361.0,490.0),C(-571.5,-319.0,490.0),C(-571.5,-339.0,500.0));
   addP(tube([C(-572,-319,490),C(-560,-300,470),C(-520,-290,445),C(-470,-280,405),C(-445,-282,376),C(-435,-285,359)],0.003,M.tyre));  tirette(-1,-420.0);
   piston(C(1305.0,-25,425.0),C(1305.0,-67,425.0),C(1305.0,-46,435.0));
@@ -752,6 +781,7 @@ function showCanopy(stow,rstow){
   roofS.visible=ser&&canopyOn&&stow>0.95;
   stowG.visible=canopyOn&&(stow<0.6||(!ser&&!childOn&&rstow<0.6));
   bagG.visible=!ser&&!childOn&&!stowG.visible;
+  if(simpleOn){roofG.visible=roofS.visible=stowG.visible=false;}   // pas d'arceau de foils : pas de capote
 }
 
 /* ---------- version série ---------- */
@@ -794,7 +824,7 @@ let seatMat=M.ply;
 })();
 function setVariant(v){
   variant=v;const ser=v==='serie';
-  P.forEach(o=>{o.visible=!ser;});S.forEach(o=>{o.visible=ser;});
+  P.forEach(o=>{o.visible=!ser;});S.forEach(o=>{o.visible=ser;});applySimple();
   skinMeshes.forEach((m,i)=>{m.material=ser?((i===1||i===2)?deckM:shellM):M.skin;m.renderOrder=ser?0:2;});
   guards.forEach(m=>{m.material=ser?M.carbon:M.wood;});
   seatMat=ser?meshSeatM:M.ply;napShown=-1;coverM.color.set(ser?0x30353a:0xd9622b);kidSeat.forEach(m=>{m.material=ser?meshSeatM:M.ply;});
@@ -935,7 +965,7 @@ const cur={wheels:0,stow:1,rstow:1,y:0,water:0,spin:0};
 const stateEl=document.getElementById('state');
 function setMode(m){
   mode=m;stateEl.innerHTML=((variant==='serie'&&MODES[m].txtS)||MODES[m].txt)+(childOn?(m==='foil'?' Siège enfant retiré : on vole seul.':m==='film'?'':' Siège enfant en place.'):'')
-    +(typeof tOn!=='undefined'&&tOn&&m!=='film'?(m==='foil'?' <b>Option ailes du commerce</b> : deux ailes de 1 200 cm² à l\'avant, un foil de 1 900 cm² à l\'arrière ; décollage ≈ 13 km/h, ≈ 0,9 à 1,3 kW entre 15 et 18 km/h, à l\'estime. Hauteur et roulis à régler.':m==='route'?' <b>Option ailes du commerce</b> : mâts avant pivotés de 90°, ailes rangées dans l\'axe ; l\'aile arrière relevée dépasse de 7 cm la largeur de 1 m.':' <b>Option ailes du commerce.</b>'):'');filmT0=performance.now();
+    +(simpleOn&&m!=='film'?(m==='foil'?' <b>Prototype simplifié</b> : foils avant vissés sur une console fixe, sans charnière ni pivot ; décollage ≈ 13 km/h, à l\'estime.':m==='route'?' <b>Prototype simplifié</b> : foils avant démontés, foil arrière relevé à la main, pas de capote.':' <b>Prototype simplifié</b> : foils avant à visser depuis un ponton, quatre vis chacun.'):typeof tOn!=='undefined'&&tOn&&m!=='film'?(m==='foil'?' <b>Option ailes du commerce</b> : deux ailes de 1 200 cm² à l\'avant, un foil de 1 900 cm² à l\'arrière ; décollage ≈ 13 km/h, ≈ 0,9 à 1,3 kW entre 15 et 18 km/h, à l\'estime. Hauteur et roulis à régler.':m==='route'?' <b>Option ailes du commerce</b> : mâts avant pivotés de 90°, ailes rangées dans l\'axe ; l\'aile arrière relevée dépasse de 7 cm la largeur de 1 m.':' <b>Option ailes du commerce.</b>'):'');filmT0=performance.now();
   ['route','float','foil','film'].forEach(k=>document.getElementById('m-'+k).setAttribute('aria-pressed',String(k===m)));
 }
 ['route','float','foil','film'].forEach(k=>document.getElementById('m-'+k).addEventListener('click',()=>setMode(k)));
@@ -955,6 +985,7 @@ toggle('o-canopy',on=>{canopyOn=on;});
 toggle('o-nap',on=>{napOn=on;});
 toggle('o-kid',on=>{childOn=on;setMode(mode);});
 toggle('o-tfoil',on=>{setTFoils(on);setMode(mode);});
+toggle('o-simple',on=>{setSimple(on);setMode(mode);});
 const sheet=document.getElementById('sheet'),dock=document.getElementById('dock'),bSheet=document.getElementById('o-sheet');
 function showSheet(on){sheet.hidden=!on;dock.style.visibility=on?'hidden':'visible';bSheet.setAttribute('aria-pressed',String(on));}
 bSheet.addEventListener('click',()=>showSheet(true));
@@ -994,7 +1025,8 @@ function pose(wheels,stow,rstow){
   fork.rotation.z=1.75*wheels;
   // option ailes du commerce : le mât pivote de 90° sur son axe pendant le premier tiers du relevage
   const tw=Math.min(1,stow*3);
-  fronts.forEach(f=>{f.g.rotation.x=-f.s*Math.PI*(tOn?Math.max(0,(stow-0.2)/0.8):stow);f.tw.rotation.y=-f.s*Math.PI/2*(tOn?tw:0);});
+  fronts.forEach(f=>{f.g.rotation.x=simpleOn?0:-f.s*Math.PI*(tOn?Math.max(0,(stow-0.2)/0.8):stow);f.tw.rotation.y=-f.s*Math.PI/2*(tOn?tw:0);
+    f.Lg.visible=!tOn&&!simpleOn;f.Tg.visible=tOn&&!simpleOn;f.Sg.visible=simpleOn&&stow<0.5;});   // prototype simplifié : foils avant vissés en place ou démontés
   rear.rotation.z=-Math.PI*rstow;
   showCanopy(stow,rstow);showCovers(stow,rstow);showKid(stow);
   flag.rotation.y=Math.sin(performance.now()*0.004)*0.25;
@@ -1058,7 +1090,7 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 window.__film=t=>{manual=true;applyFilm(t);renderer.render(scene,camera);};
-window.__cam=(th,ph,r)=>{orb.auto=false;orb.th=th;orb.ph=ph;if(r)orb.r=r;};window.__setMode=setMode;window.__setT=on=>{setTFoils(on);document.getElementById("o-tfoil").setAttribute("aria-pressed",String(on));setMode(mode);};
+window.__cam=(th,ph,r)=>{orb.auto=false;orb.th=th;orb.ph=ph;if(r)orb.r=r;};window.__setMode=setMode;window.__setS=on=>{setSimple(on);document.getElementById('o-simple').setAttribute('aria-pressed',String(on));setMode(mode);};window.__setT=on=>{setTFoils(on);document.getElementById("o-tfoil").setAttribute("aria-pressed",String(on));setMode(mode);};
 })();
 </script>
 </body>
