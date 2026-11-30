@@ -97,6 +97,13 @@
 .sous-maquette{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:14px;font-size:.95rem;color:var(--encre-doux)}
 @media (max-width:700px){.maquette{aspect-ratio:auto;height:78vh;min-height:480px}}
 
+.manoeuvres{margin-top:28px}
+.manoeuvres h3{font-size:1.5rem}
+a.carte{display:block;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.carte:hover,a.carte:focus-visible{border-color:var(--orange-fonce);transform:translateY(-2px)}
+a.carte .voir{display:inline-block;margin-top:14px;font-weight:600;color:var(--orange-fonce)}
+.titre-manoeuvres{font-size:1.9rem;margin:56px 0 8px}
+
 /* ---------- Chiffres ---------- */
 .chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ligne);border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden}
 .chiffre{background:var(--papier);padding:24px 22px}
@@ -175,7 +182,7 @@
     <a class="logo" href="./" aria-label="Phoebe, accueil"><img src="identite/phoebe-logo.svg" alt="Phoebe" width="219" height="64"></a>
     <nav aria-label="Navigation principale">
       <a href="#concept">Le concept</a>
-      <a href="#maquette">Maquette 3D</a>
+      <a href="#maquette">Maquette et animations</a>
       <a href="#fabrication">Fabrication</a>
       <a href="#etat">Où en est-on</a>
       <a class="bouton bouton-plein" href="#participer">Participer</a>
@@ -347,6 +354,31 @@
     <div class="sous-maquette">
       <span>Maquette de communication : elle montre le concept, pas des cotes. Elle a été réalignée sur le modèle CAO en novembre 2026.</span>
       <a href="maquette/">Ouvrir en plein écran</a>
+    </div>
+    <h3 class="titre-manoeuvres">Les manœuvres, pas à pas</h3>
+    <p class="chapo">Trois schémas animés, tracés d'après les cotes du modèle CAO&nbsp;: comment on dirige, comment on relève les foils, comment on relève les roues.</p>
+    <div class="trois manoeuvres">
+      <a class="carte" href="maquette/direction.html">
+        <svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="28" cy="28" r="18" stroke="#16252b" stroke-width="3.200"/><path d="M28 10v36" stroke="#16252b" stroke-width="3.200"/><path d="M10 28a18 18 0 0 1 8-15" stroke="#d9622b" stroke-width="3.200"/></svg>
+        <span class="num">Direction</span>
+        <h3>La direction avant</h3>
+        <p>Deux leviers, deux câbles sous gaine et un palonnier sur la fourche&nbsp;: braquage de la roue, course des câbles.</p>
+        <span class="voir">Voir l'animation →</span>
+      </a>
+      <a class="carte" href="maquette/relevage.html">
+        <svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 22C14 34 42 34 52 16 40 26 16 28 4 22Z" fill="#d9622b"/><path d="M14 30v16h10" stroke="#16252b" stroke-width="3.200"/><path d="M42 26a14 14 0 0 1 0-18" stroke="#0f6f86" stroke-width="3.200"/></svg>
+        <span class="num">Foils</span>
+        <h3>Relever les foils</h3>
+        <p>Trois foils, trois bouts, tout depuis le siège&nbsp;: secteurs à gorge, sandow et palan.</p>
+        <span class="voir">Voir l'animation →</span>
+      </a>
+      <a class="carte" href="maquette/roues.html">
+        <svg viewBox="0 0 56 56" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="36" r="10" stroke="#16252b" stroke-width="3.200"/><path d="M20 36 38 14" stroke="#16252b" stroke-width="3.200"/><path d="M44 30a16 16 0 0 0-4-14" stroke="#d9622b" stroke-width="3.200"/><path d="M2 50q6.500-4 13 0t13 0 13 0 13 0" stroke="#0f6f86" stroke-width="3.200"/></svg>
+        <span class="num">Roues</span>
+        <h3>Relever les roues</h3>
+        <p>Une fois à flot, chaque bras pivote autour de l'arbre pour que la roue sorte de l'eau.</p>
+        <span class="voir">Voir l'animation →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -531,6 +563,9 @@
         <h3>Le projet</h3>
         <ul>
           <li><a href="maquette/">Maquette 3D</a></li>
+          <li><a href="maquette/direction.html">Animation : direction</a></li>
+          <li><a href="maquette/relevage.html">Animation : foils</a></li>
+          <li><a href="maquette/roues.html">Animation : roues</a></li>
           <li><a href="identite/">Identité graphique</a></li>
           <li><a href="https://github.com/guillaumegodet/phoebe/issues">Discussions sur GitHub</a></li>
         </ul>
