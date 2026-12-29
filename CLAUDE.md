@@ -1,6 +1,6 @@
 # Phoebe : mémoire du projet
 
-Ce fichier garde l'état du projet d'une session de travail à l'autre : décisions prises, chiffres de référence, points ouverts. À mettre à jour à chaque évolution notable. Dernière mise à jour : 30 novembre 2026.
+Ce fichier garde l'état du projet d'une session de travail à l'autre : décisions prises, chiffres de référence, points ouverts. À mettre à jour à chaque évolution notable. Dernière mise à jour : 29 décembre 2026.
 
 ## Le projet
 
@@ -179,6 +179,18 @@ Idée venue des dériveurs à foils BirdyFish et Ioda (Saint-Herblain). Une vari
 - **À reprendre peut-être** : le coude arrondi d'une seule pièce, le verrouillage par un axe retenu par un sandow, une position mi-hauteur pour quitter la cale, un sandow sur crochet pour tenir le foil relevé.
 - **Question ouverte** : comment l'Ioda règle son altitude avec une aile horizontale. À demander au constructeur.
 - **Brevet** : une demande française FR3134792A1 (« hydroptère à foil rétractable ») est apparue dans la recherche. Ni lue ni attribuée.
+
+## Canoë amphibie à cadres de BMX : idées à reprendre (vidéo vue le 29 décembre 2026)
+
+Vidéo envoyée par Guillaume (Facebook, auteur non identifié) : un canoë en toile sur membrures ployées, transformé en tricycle couché amphibie avec deux cadres arrière de BMX, des pièces de kart et des pales actionnées par le pédalier. Analysée sur les images et les sous-titres incrustés, sans le son. L'auteur parle d'une traversée de l'Écosse en pédalant ; série à suivre. Rien de ce qui suit n'est décidé ni modélisé.
+
+- **Mécanique fixée en haut des plats-bords** : platines d'aluminium vissées sur les plats-bords, tube transversal serré par des étriers en U. Rien ne traverse la toile et tout se démonte. Piste pour la console fixe des foils avant du prototype simplifié, encore à dessiner ; à comparer aux sorties d'arbre actuelles (toile pincée entre deux brides).
+- **Supports d'axe réglables** : platines à plusieurs rangées de trous, pour régler la garde au sol sur route et l'immersion des pales sur l'eau. Pour le prototype, des trous oblongs ou une série de trous sur les supports des bras arrière et sur la console des foils permettraient de régler avant de figer les cotes.
+- **Paliers à semelle du commerce** boulonnés sur une plaque : même logique que les paliers UCP205 de Phoebe, simple et remplaçable.
+- **Relier les deux bras arrière** : ses deux cadres de BMX pivotaient chacun de son côté ; il a dû les solidariser par un tube d'acier et les potences des BMX. À vérifier pour Phoebe : un tube de torsion commun entre les deux bras, ou des goupilles qui suffisent à les tenir ensemble.
+- **Une seule commande pour la route et l'eau** : guidon pivotant sur un rail coulissant, qui libère le dessous du siège pour le rangement. Phoebe a déjà ce principe (leviers reliés à la fourche et à la tête de safran).
+- **Leçons de son essai sur l'eau** : il lui manquait un safran, les roues ne dirigeant rien sur l'eau, et ses pales étaient trop étroites. Confirme le choix du mât arrière orientable pour diriger, et du moteur immergé plutôt que des pales.
+- **À ne pas reprendre** : sa coque à membrures fines ployées, plus légère que des couples en contreplaqué mais incapable de reprendre les efforts des foils ; ses adaptateurs de récupération entre l'axe et les roues (BMX, kart), devenus le point faible pendant la traversée.
 
 ## Pistes retenues, pas encore modélisées (17 novembre 2026)
 
